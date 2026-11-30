@@ -68,7 +68,7 @@ services:
     logging: *logging
 
   redis:
-    image: redis:8.10.3-alpine3.23
+    image: redis:8.12.0-alpine3.23
     <<: *hardening
     user: "999:1000"                   # redis user in the alpine image
     # No persistence: it only holds rate-limit counters.

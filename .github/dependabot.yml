@@ -1,28 +1,16 @@
 version: 2
+# Kept quiet on purpose: one grouped pull request a month for npm minor/patch
+# updates, no major-version bumps, no Docker/Actions version PRs.
+# Security updates are separate (repo Settings > Code security) and still arrive.
 updates:
   - package-ecosystem: npm
     directory: "/"            # root lockfile covers all workspaces
-    schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 10
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
-      dev-dependencies:
-        dependency-type: development
-        update-types: [minor, patch]
-      prod-dependencies:
-        dependency-type: production
-        update-types: [minor, patch]
-
-  - package-ecosystem: docker
-    directory: "/infrastructure/docker"
-    schedule: { interval: weekly, day: monday }
-
-  - package-ecosystem: docker-compose
-    directory: "/"
-    schedule: { interval: weekly, day: monday }
-
-  - package-ecosystem: github-actions
-    directory: "/"
-    schedule: { interval: weekly, day: monday }
-    groups:
-      actions:
+      all-dependencies:
         patterns: ["*"]
+        update-types: [minor, patch]

@@ -145,6 +145,7 @@ jobs:
           load: true
           push: false
           cache-from: type=gha,scope=api
+          no-cache-filters: runtime   # always re-run apk upgrade for fresh Alpine fixes
           cache-to: type=gha,mode=max,scope=api
 
       - name: Build web image
@@ -159,6 +160,7 @@ jobs:
           load: true
           push: false
           cache-from: type=gha,scope=web
+          no-cache-filters: runtime   # always re-run apk upgrade for fresh Alpine fixes
           cache-to: type=gha,mode=max,scope=web
 
       - name: Trivy scan — API image

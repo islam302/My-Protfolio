@@ -7,6 +7,8 @@ updates:
     directory: "/"            # root lockfile covers all workspaces
     schedule: { interval: monthly }
     open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7         # let new releases settle before proposing them
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

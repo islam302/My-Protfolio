@@ -48,11 +48,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # request-host-used is excluded on purpose (owner's decision): the API proxy
+      # forwards the public Host because the API's same-origin check needs it (see
+      # infrastructure/nginx/snippets/proxy-api.conf). nosemgrep is not honoured in
+      # nginx files, so the rule is excluded here instead.
       - name: semgrep scan
         run: |
           semgrep scan \
             --config p/javascript --config p/nodejs --config p/owasp-top-ten --config p/secrets \
             --exclude node_modules --exclude dist --exclude 'tests/**' \
+            --exclude-rule generic.nginx.security.request-host-used.request-host-used \
             --metrics off --error --sarif --output semgrep.sarif
       - name: Upload SARIF artifact
         if: ${{ !cancelled() }}

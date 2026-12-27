@@ -17,6 +17,7 @@ const dir = (slug) => `/images/projects/${slug}`;
 export const projects = [
   {
     slug: 'agentopia',
+    live: 'https://agentopia-ai.vercel.app',
     title: 'Agentopia',
     category: 'AI',
     kind: 'web',
@@ -35,6 +36,7 @@ export const projects = [
   },
   {
     slug: 'etqan-tutor',
+    live: 'https://tutor.etqanpp.com',
     title: 'Etqan Tutor',
     category: 'Education',
     kind: 'web',
@@ -152,6 +154,7 @@ export const projects = [
   },
   {
     slug: 'etqan',
+    live: 'https://www.etqanpp.com',
     title: 'ETQAN',
     category: 'Web',
     kind: 'web',
@@ -182,7 +185,9 @@ export const projects = [
  *   problem:      [paragraph, …]
  *   features:     [{ title, text }, …]     “What was built”, grounded in the screenshots
  *   role:         [paragraph, …]           “My role” — generic and honest, no invented stack
- *   deliverables: [string, …]
+ *   credit:       { role, heading, by }   short role line, heading of the role section, and who made it:
+ *                                         'me' (Islam), 'part' (Islam, with the team), 'team' (ETQAN), 'none' (another company)
+ *   deliverables: [string, …]             what the project includes
  *   stage:        'browser' | 'phone' | 'shots'   how the cover is framed on the case study
  *   appCategory:  schema.org applicationCategory (mobile apps only)
  *   logoBg:       sticker colour behind the logo when the mark is white (default white)
@@ -210,9 +215,10 @@ const caseStudies = {
       { title: 'Review before it ships', text: 'Agents ask for a review and output is checked before it counts, keeping a person in the loop on what actually goes out.' },
       { title: 'Your own model access', text: 'Agentopia works with Claude Code and OpenAI Codex through your own sign-in. Nothing runs on a model until you connect one.' },
     ],
+    credit: { role: 'Team project', heading: 'Built by the team behind ETQAN', by: 'team' },
     role: [
-      'I designed and built Agentopia at ETQAN ++ as a full-stack engineer, working across the front end, the back end and the integrations that connect the product to the AI tools it runs on.',
-      'That meant shaping the office metaphor into a working interface: the company and department structure, the task and hand-off flow, the activity feed, the review step and the sign-in flow that connects your own model access.',
+      'Agentopia comes from the team behind ETQAN. The work covers the interface, the back end and the local runner that connects it to the AI tools you already use.',
+      'The interesting part is control: agents ask before risky actions, and a job is refused rather than silently switched to paid model use.',
     ],
     deliverables: ['Product UI', 'Landing page', 'Task & review flow', 'AI tool integrations'],
   },
@@ -225,7 +231,7 @@ const caseStudies = {
     facts: [['Languages', 'English · Arabic']],
     overview: [
       'Etqan Tutor is a SaaS platform built for online Quran academies. Its promise is on the first screen: “Your entire academy, beautifully organized.” Students, teachers, lessons, attendance, payments and academic progress live in one place instead of across spreadsheets and group chats.',
-      'The platform is designed around how Quran teaching actually works. All 114 surahs are built in, so any lesson can be linked to a surah and a verse range, and progress is recorded in the same terms teachers and parents already use.',
+      'The platform is designed around how Quran teaching actually works. All 114 surahs are built in, so a topic in the curriculum can carry a surah and a verse range, and progress is recorded in the same terms teachers and parents already use.',
     ],
     problem: [
       'Online Quran academies juggle a lot: timetables across families, teachers in different places, video links, fees and, most importantly, memorisation progress that parents want to see. Generic school tools do not speak in surahs and verses, so that progress often ends up in notebooks and messages.',
@@ -233,15 +239,16 @@ const caseStudies = {
     ],
     features: [
       { title: 'One dashboard for the academy', text: 'Students, teachers, lessons, attendance and payments are managed together, so the academy runs from a single place.' },
-      { title: 'Surah-by-surah progress', text: 'Every lesson links to a surah and verse range. The platform records what each student completes, with memorisation progress by level.' },
+      { title: 'Surah-by-surah progress', text: 'Curriculum topics carry a surah and verse range. The platform records what each student completes, topic by topic.' },
       { title: 'Progress parents can see', text: 'Parents follow their child’s progress from their own account, and monthly reports summarise what was memorised.' },
-      { title: 'Online classes built in', text: 'Two ways to teach online, Zoom or Jitsi, with the meeting links created automatically for each lesson.' },
-      { title: 'Four alert channels', text: 'Notifications go out in-app, by email, on WhatsApp and as device push, so families and teachers get reminders where they actually look.' },
-      { title: 'A separate database per academy', text: 'Each academy gets its own database, keeping every school’s students and records apart.' },
+      { title: 'Online classes built in', text: 'Two ways to teach online, Zoom or Jitsi. With the integration switched on, the meeting links are created automatically.' },
+      { title: 'Alerts where people look', text: 'Notifications go out in the app and by email, with WhatsApp and device push as options an academy can switch on.' },
+      { title: 'A separate schema per academy', text: 'Each academy’s records live in their own PostgreSQL schema, apart from every other school on the platform.' },
     ],
+    credit: { role: 'Official site and content API', heading: 'My part in Etqan Tutor', by: 'part' },
     role: [
-      'I designed and built Etqan Tutor at ETQAN ++ as a full-stack engineer, working on the front end, the back end and the integrations behind it, from the academy dashboard to video-class links and notifications.',
-      'A large part of the work was modelling Quran study properly: surahs, verse ranges and memorisation levels as first-class data, so progress tracking and parent reports fall out of the everyday workflow rather than being typed up by hand.',
+      'Etqan Tutor is built by the team at ETQAN. I led its official site: the bilingual product pages, blog and tutorials, and the content API and staff console behind them.',
+      'That work is about explaining a deep product clearly in Arabic and English, and letting the team publish without a developer.',
     ],
     deliverables: ['SaaS platform', 'Academy dashboard', 'Progress tracking', 'Notifications & video integrations'],
   },
@@ -268,8 +275,9 @@ const caseStudies = {
       { title: 'Currency and theme options', text: 'A currency selector and a light/dark switch let each buyer shop the way they prefer.' },
       { title: 'Help one tap away', text: 'A floating chat button keeps support close on every page.' },
     ],
+    credit: { role: 'Team project', heading: 'Built by the team at ETQAN', by: 'team' },
     role: [
-      'I designed and built Original Software at ETQAN ++ as a full-stack engineer, covering the UI/UX, the storefront and the back end behind the catalogue, cart and account features.',
+      'Original Software was built by the team at ETQAN: the storefront, the back end behind the catalogue and checkout, and the admin dashboard.',
       'The focus throughout was getting the Arabic-first experience right: a true right-to-left layout, clear trust signals and a buying flow short enough to explain in three pictures.',
     ],
     deliverables: ['UI/UX design', 'Arabic RTL storefront', 'Cart & accounts', 'Bilingual content'],
@@ -296,9 +304,10 @@ const caseStudies = {
       { title: 'Insight from your AI', text: 'The product story focuses on watching your models turn data into action.' },
       { title: 'An enterprise front door', text: 'A product and solutions site with pricing, demo booking and a light/dark theme.' },
     ],
+    credit: { role: 'Earlier team experience', heading: 'Experience, not ownership', by: 'none' },
     role: [
-      'I designed and built LMFoundry at ETQAN ++ as a full-stack engineer, working across the front end, the back end and the integrations that connect the platform to the models and environments it runs on.',
-      'The challenge was making a deep technical product feel approachable: clear product and solution pages for decision-makers, backed by a platform that engineers can actually use.',
+      'LMFoundry is its own company’s platform, not an ETQAN product. ETQAN lists it as earlier team experience: engineering work on the platform, not ownership of it.',
+      'This page describes the product as its public site presents it.',
     ],
     deliverables: ['Platform UI', 'Product & solutions site', 'Model & agent workflows', 'Deployment integrations'],
   },
@@ -325,9 +334,10 @@ const caseStudies = {
       { title: 'English and Arabic', text: 'An Arabic switch sits in the header, so families can use the site in either language.' },
       { title: 'Powered by Etqan Tutor', text: 'Lessons, schedules and memorisation progress are handled by the Etqan Tutor platform.' },
     ],
+    credit: { role: 'Runs on our platform', heading: 'Powered by Etqan Tutor', by: 'team' },
     role: [
-      'I designed and built Qalamy Academy at ETQAN ++ as a full-stack engineer, from the public website and sign-up flow to connecting it with Etqan Tutor, the platform that runs its classes.',
-      'Having built Etqan Tutor as well, the work here was about giving one academy its own identity on top of a shared platform, without duplicating the parts that already work.',
+      'Qalamy Academy runs on Etqan Tutor, the platform built by the team at ETQAN. It shows what an academy gets from the platform: its own site, accounts, schedule and lessons under its own brand.',
+      'Nothing was rebuilt for it, which is the point of a shared platform.',
     ],
     deliverables: ['Academy website', 'Accounts & sign-up', 'Free trial booking', 'Etqan Tutor integration'],
   },
@@ -354,8 +364,9 @@ const caseStudies = {
       { title: '“Not sure which one fits?”', text: 'Students who cannot choose can share their grades and budget and ask an advisor.' },
       { title: 'Mobile first', text: 'On phones, the Arabic site leads with “Study in Türkiye in clear steps”, a consultation button and the partner list.' },
     ],
+    credit: { role: 'Back end, dashboard and website', heading: 'Built with the ETQAN team', by: 'part' },
     role: [
-      'I designed and built Teslla Study at ETQAN ++ as a full-stack engineer, covering the bilingual front end, the consultation and enquiry flow, and the content structure for universities and programmes.',
+      'I built the back end and most of the staff dashboard and website for Teslla Study, with the team at ETQAN.',
       'The goal was a site that feels equally native in Arabic and English and keeps every page pointing toward one next step: talking to an advisor.',
     ],
     deliverables: ['Bilingual website', 'Arabic RTL layout', 'Consultation form', 'University listings'],
@@ -383,8 +394,9 @@ const caseStudies = {
       { title: 'Checkout, delivery and tracking', text: 'Cash on delivery, shipping to all governorates and an order-tracking page, with WhatsApp one tap away and customer messages on the home page.' },
       { title: 'An API and an operations dashboard', text: 'A Django REST API handles the catalogue, cart, promotions, coupons, checkout and FEFO (first-expiry-first-out) stock, and an internal dashboard runs orders, products, stock and coupons.' },
     ],
+    credit: { role: 'Storefront, API and dashboard', heading: 'Built end to end', by: 'me' },
     role: [
-      'I built Alreef at ETQAN ++ as a full-stack engineer, across the React storefront, the Django REST API and the operations dashboard.',
+      'I built Alreef end to end: the React storefront, the Django REST API and the operations dashboard.',
       'The focus was making an Arabic-first shop that helps people choose, and pairing it with a back end that keeps prices, offers and stock honest from the product page to the delivered order.',
     ],
     deliverables: ['Arabic RTL storefront', 'REST API', 'Operations dashboard', 'Checkout & order tracking'],
@@ -412,9 +424,10 @@ const caseStudies = {
       { title: 'Projects, clients and leads', text: 'Dedicated sections for projects, clients, leads, services, team, blog and settings, with search across projects and clients.' },
       { title: 'Project status at a glance', text: 'Recent projects are listed with their status, such as live, in review or building.' },
     ],
+    credit: { role: 'Permissions, publishing, SEO, releases', heading: 'My part in ETQAN', by: 'part' },
     role: [
-      'I designed and built the ETQAN website and admin dashboard at ETQAN ++ as a full-stack engineer, covering the public site, the dashboard and the back end that connects enquiries to leads and projects.',
-      'It is the company I work for, so the brief was personal: present ETQAN’s work honestly and make starting a project as easy as one click.',
+      'The ETQAN website and dashboard are team work. I built the roles and permissions, the article publishing workflow, the SEO and the automatic release pipeline.',
+      'It is the company I co-founded, so the brief was personal: present ETQAN’s work honestly and make starting a project as easy as one click.',
     ],
     deliverables: ['Company website', 'Admin dashboard', 'Lead capture', 'Bilingual content'],
   },

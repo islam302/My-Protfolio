@@ -4,7 +4,7 @@ import { projectLink } from '../templates/partials.js';
 export default () => ({
   path: '/404.html',
   title: 'Page not found',
-  description: 'This page doesn’t exist. Head back to the portfolio of Islam Badran, full-stack software engineer, or browse his web, mobile and AI projects.',
+  description: 'This page doesn’t exist. Head back to the portfolio of Islam Badran, software engineer and AI solutions consultant, or browse his web, mobile and AI projects.',
   noindex: true,
   styles: ['pages.css'],
   bodyClass: 'page-404',

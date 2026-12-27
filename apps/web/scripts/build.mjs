@@ -6,7 +6,8 @@
  *   src/styles/*.css -> dist/css/
  *   src/scripts/*.js -> dist/js/
  *   public/**        -> dist/ (copied as-is)
- *   + sitemap.xml, robots.txt, site.webmanifest
+ *   content/articles/*.md -> article pages, RSS feeds and llms.txt entries (src/data/articles.js)
+ *   + sitemap.xml, robots.txt, llms.txt, site.webmanifest
  */
 import { readdir, rm, mkdir, writeFile, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -17,11 +18,36 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 
+const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** RSS 2.0 feed of one language's articles (summaries, not full text). */
+function rss({ site, lang, title, path, items }) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${xml(title)}</title>\n<link>${site.url}${path}</link>\n<description>${xml(title)}</description>\n<language>${lang}</language>\n<atom:link href="${site.url}${path}feed.xml" rel="self" type="application/rss+xml"/>\n${items
+    .map((a) => `<item><title>${xml(a.title)}</title><link>${site.url}${a.path}</link><guid>${site.url}${a.path}</guid><pubDate>${new Date(`${a.published}T06:00:00Z`).toUTCString()}</pubDate><description>${xml(a.summary)}</description></item>`)
+    .join('\n')}\n</channel></rss>\n`;
+}
+
+/** llms.txt: a plain Markdown index of the site for AI assistants (https://llmstxt.org). */
+function llms({ site, links, pages, projects, articles }) {
+  const page = (path) => pages.find((p) => p.path === path);
+  const line = (name, path, text) => `- [${name}](${site.url}${path}): ${text}`;
+  const main = [['About', '/about/'], ['Services', '/services/'], ['Work', '/work/'], ['Contact', '/contact/']];
+  return [
+    `# ${site.name} (${site.nameAr})`, '', `> ${site.description}`, '',
+    `- Role: ${site.role}`, `- Based in: ${site.location.country}. Works in Arabic and English.`, `- Company: ${site.company.name} (${site.company.url})`,
+    `- Profiles: ${links.linkedin} , ${links.github}`, '', '## Pages', ...main.map(([n, p]) => line(n, p, page(p).description)), '',
+    '## Case studies', ...projects.map((p) => line(p.title, `/work/${p.slug}/`, p.summary)),
+    ...(articles.length ? ['', '## Articles', ...articles.map((a) => line(a.title, a.path, a.summary))] : []), '',
+  ].join('\n');
+}
+
 export async function build({ quiet = false } = {}) {
   const t0 = Date.now();
   const bust = `?t=${t0}`; // re-import page modules on every rebuild in dev
   const { document } = await import(pathToFileURL(join(SRC, 'templates/layout.js')) + bust);
-  const { site } = await import(pathToFileURL(join(SRC, 'data/site.js')) + bust);
+  const { site, links } = await import(pathToFileURL(join(SRC, 'data/site.js')) + bust);
+  const { projects } = await import(pathToFileURL(join(SRC, 'data/projects.js')).href);
+  const { articles, articlesIn, articlesIndexPath } = await import(pathToFileURL(join(SRC, 'data/articles.js')).href);
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
@@ -54,17 +80,23 @@ export async function build({ quiet = false } = {}) {
   }
 
   /* sitemap + robots + manifest */
-  const today = new Date().toISOString().slice(0, 10);
   const indexed = pages.filter((p) => !p.noindex && p.path.endsWith('/'));
   await writeFile(
     join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       indexed
-        .map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${today}</lastmod><priority>${(p.priority ?? (p.path === '/' ? 1 : 0.7)).toFixed(1)}</priority></url>`)
+        .map((p) => `  <url><loc>${site.url}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}<priority>${(p.priority ?? (p.path === '/' ? 1 : 0.7)).toFixed(1)}</priority></url>`)
         .join('\n') +
       `\n</urlset>\n`,
   );
   await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  for (const lang of ['en', 'ar']) {
+    const items = articlesIn(lang);
+    if (!items.length) continue;
+    const path = articlesIndexPath(lang);
+    await writeFile(join(DIST, path, 'feed.xml'), rss({ site, lang, title: `${lang === 'ar' ? site.nameAr : site.name}: ${pages.find((p) => p.path === path).title}`, path, items }));
+  }
+  await writeFile(join(DIST, 'llms.txt'), llms({ site, links, pages, projects, articles }));
   await writeFile(
     join(DIST, 'site.webmanifest'),
     JSON.stringify(

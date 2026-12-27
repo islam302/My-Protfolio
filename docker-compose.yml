@@ -151,7 +151,7 @@ services:
       context: .
       dockerfile: infrastructure/docker/web.Dockerfile
       args:
-        SITE_URL: ${SITE_URL:-https://islambadran.com}
+        SITE_URL: ${SITE_URL:-https://islambadran.dev}
         PUBLIC_API_URL: ${PUBLIC_API_URL-/api}
     <<: *hardening
     ports:

@@ -29,7 +29,7 @@ test.describe('every route', () => {
 
       await expect(page).toHaveTitle(/\S/);
       const title = await page.title();
-      expect(title).toContain('Islam Badran');
+      expect(title).toMatch(r.title ?? /Islam Badran/);
 
       const desc = await page.locator('meta[name="description"]').getAttribute('content');
       expect(desc?.length, 'description length').toBeGreaterThanOrEqual(70);
@@ -41,7 +41,8 @@ test.describe('every route', () => {
 
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveText(r.h1);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('html')).toHaveAttribute('lang', r.lang ?? 'en');
+      await expect(page.locator('html')).toHaveAttribute('dir', r.lang === 'ar' ? 'rtl' : 'ltr');
 
       // Open Graph / Twitter
       for (const p of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type', 'og:site_name']) {

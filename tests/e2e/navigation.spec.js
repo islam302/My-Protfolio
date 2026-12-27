@@ -160,11 +160,11 @@ test.describe('keyboard & skip link', () => {
     await page.keyboard.press('Tab'); // brand
     await expect(page.locator('.site-header .brand')).toBeFocused();
     const labels = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       await page.keyboard.press('Tab');
       labels.push(await page.evaluate(() => document.activeElement?.textContent?.trim()));
     }
-    expect(labels).toEqual(['about', 'work', 'services', 'contact', 'discuss a project']);
+    expect(labels).toEqual(['about', 'work', 'services', 'articles', 'contact', 'discuss a project']);
     // Focus is visibly indicated.
     const outline = await page.evaluate(() => getComputedStyle(/** @type {Element} */ (document.activeElement)).outlineStyle);
     expect(outline).not.toBe('none');

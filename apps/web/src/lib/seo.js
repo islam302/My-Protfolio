@@ -11,21 +11,28 @@ export const pageTitle = (title) =>
 
 export const personId = `${site.url}/#person`;
 export const websiteId = `${site.url}/#website`;
+export const orgId = `${site.company.url}/#organization`;
 
 export function personLd() {
   return {
     '@type': 'Person',
     '@id': personId,
     name: site.name,
+    alternateName: site.nameAr,
     jobTitle: site.role,
     description: site.description,
     url: site.url + '/',
     image: abs('/images/hero/cut.webp?v=2'),
     email: `mailto:${site.email}`,
-    worksFor: { '@type': 'Organization', name: site.company.name, url: site.company.url },
+    worksFor: { '@type': 'Organization', '@id': orgId, name: site.company.name, url: site.company.url },
     address: { '@type': 'PostalAddress', addressCountry: site.location.countryCode },
-    knowsAbout: ['Web development', 'Mobile app development', 'React Native', 'AI products', 'E-commerce', 'Arabic-first (RTL) interfaces'],
-    sameAs: [links.instagram, links.linkedin, links.facebook],
+    knowsLanguage: ['ar', 'en'],
+    knowsAbout: [
+      'Software engineering', 'Software architecture', 'Back-end development', 'SaaS development', 'Multi-tenant applications',
+      'AI agents', 'Retrieval-augmented generation', 'API integration', 'Business process automation', 'E-commerce', 'Arabic-first (RTL) interfaces',
+    ],
+    // Only profiles Islam owns.
+    sameAs: [links.linkedin, links.github, links.instagram, links.facebook],
   };
 }
 

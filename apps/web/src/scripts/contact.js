@@ -58,8 +58,14 @@ if (form) {
     return ok;
   };
 
+  // Pressing Send blurs the field first. An error shown at that moment moves the button away from
+  // under the pointer and the click is lost, so leave the check to the submit handler.
+  let pressingSend = false;
+  form.addEventListener('mousedown', (e) => { pressingSend = e.target instanceof Element && Boolean(e.target.closest('[data-via]')); });
+  document.addEventListener('mouseup', () => { pressingSend = false; });
+
   fields.forEach((el) => {
-    el.addEventListener('blur', () => { if (el.value) showError(el); });
+    el.addEventListener('blur', () => { if (el.value && !pressingSend) showError(el); });
     el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') showError(el); });
   });
 

@@ -61,9 +61,7 @@ test.describe('contact form validation', () => {
     expect(await opened(page)).toEqual([]);
   });
 
-  test('KNOWN BUG QA-01: first click on Send while the textarea is focused and invalid is swallowed', async ({ page }) => {
-    test.info().annotations.push({ type: 'issue', description: 'QA-01 (pre-existing in original): blur shows the inline error, the layout shifts, mouseup lands outside the button, so no submit/status/focus. Remove test.fail() once fixed.' });
-    test.fail();
+  test('first click on Send works while the textarea is focused and invalid (QA-01)', async ({ page }) => {
     await stubOpen(page);
     await page.goto('/contact/');
     await page.locator('#f-name').fill('Sara');
@@ -71,6 +69,8 @@ test.describe('contact form validation', () => {
     await page.locator('#f-message').fill('Hi there'); // focus stays in the textarea
     await page.getByRole('button', { name: /Send on WhatsApp/ }).click();
     await expect(page.locator('.pg-form__status')).toHaveText('Please check one field above.', { timeout: 2_000 });
+    await expect(page.locator('#f-message')).toBeFocused();
+    await expect(page.locator('#f-message-err')).toBeVisible();
   });
 
   test('project type select is required on its own', async ({ page }) => {

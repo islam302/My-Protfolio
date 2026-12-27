@@ -16,7 +16,7 @@
 #   HETZNER_KNOWN_HOSTS  pinned host key line(s), e.g. output of
 #                        `ssh-keyscan -t ed25519 <host>` VERIFIED against the
 #                        fingerprint shown in the Hetzner console
-# Optional variables (environment or repo): SITE_URL (default https://islambadran.com),
+# Optional variables (environment or repo): SITE_URL (default https://islambadran.dev),
 #   DEPLOY_PATH (default /srv/portfolio), HETZNER_PORT (default 22).
 name: Deploy (manual, Hetzner)
 
@@ -89,7 +89,7 @@ jobs:
           provenance: true
           sbom: true
           build-args: |
-            SITE_URL=${{ vars.SITE_URL || 'https://islambadran.com' }}
+            SITE_URL=${{ vars.SITE_URL || 'https://islambadran.dev' }}
             PUBLIC_API_URL=/api
           tags: ${{ steps.meta.outputs.web_repo }}:sha-${{ steps.meta.outputs.sha }}
       - name: Trivy gate (HIGH/CRITICAL, fixable)

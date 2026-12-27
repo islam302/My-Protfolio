@@ -250,7 +250,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- breadcrumbs ---------- */
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; font-size: var(--step--1); color: var(--fg-3); }
-.breadcrumbs li + li::before { content: '/'; margin-right: 8px; opacity: .6; }
+.breadcrumbs li + li::before { content: '/'; margin-inline-end: 8px; opacity: .6; }
 .breadcrumbs a { text-decoration: none; }
 .breadcrumbs a:hover { color: var(--fg); }
 
@@ -261,8 +261,21 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- CTA band ---------- */
 .cta-band { background: var(--sky); color: var(--navy-900); }
+.cta-band .btn:not(.btn--dark) { color: var(--navy-900); border-color: var(--navy-900); }
 .cta-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: clamp(44px, 6vw, 72px); }
 .cta-band__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--step-3); line-height: .95; }
+
+/* ---------- Arabic pages (<html lang="ar" dir="rtl">) ---------- */
+/* No letter-spacing (it breaks joined letters), no uppercase, the system Arabic face. */
+[lang='ar'] body { font-family: var(--font-ar); line-height: 1.8; }
+[lang='ar'] :is(.eyebrow, .pg-label, .brand, .tag, .btn, .chip, .site-footer__big) { letter-spacing: 0; }
+[lang='ar'] :is(.eyebrow, .pg-label) { font-size: var(--step-0); }
+[lang='ar'] :is(.tag, .script) { font-family: var(--font-ar); }
+[lang='ar'] .site-footer__big { line-height: 1.4; }
+[lang='ar'] main :is(h2, h3):not([class*='display'], [class*='art-']) { font-family: var(--font-ar); font-weight: 800; letter-spacing: 0; line-height: 1.5; text-transform: none; }
+.display-ar { font-family: var(--font-ar); font-weight: 800; letter-spacing: 0; line-height: 1.35; }
+.display-ar.display--xl { font-size: var(--step-4); }
+.display-ar .script { font-weight: 800; font-size: 1em; line-height: inherit; }
 
 /* ---------- reveal on scroll (enabled by site.js) ---------- */
 /* Uses `translate` (not `transform`) so components keep their own hover transforms. */

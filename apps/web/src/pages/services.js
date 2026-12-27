@@ -42,7 +42,7 @@ export const services = [
     intro: 'Products built around language models: assistants, AI agents that take on tasks, and the tools to run and review them.',
     who: 'Teams that want AI to do real work inside their product, not just a chatbot bolted onto the homepage.',
     get: ['A focused AI feature or full AI product, scoped to one clear job', 'Review and approval steps so people stay in control', 'An interface your users understand without a manual'],
-    examples: ['agentopia', 'lmfoundry'],
+    examples: ['agentopia'],
   },
   {
     id: 'ecommerce-automation',
@@ -52,7 +52,7 @@ export const services = [
     intro: 'Online stores and the automation behind them: connecting stores, suppliers and orders so nobody copies data by hand.',
     who: 'Sellers and retailers whose growth is limited by manual order handling, stock updates or disconnected tools.',
     get: ['Store build or integration with the platforms you already use', 'Automated flows for products, orders and fulfilment', 'Onboarding content so your team or customers get started fast'],
-    examples: ['original-software'],
+    examples: ['original-software', 'alreef'],
   },
   {
     id: 'arabic-bilingual',
@@ -121,7 +121,7 @@ const faq = [
 ];
 
 const description =
-  'Hire Islam Badran for web platforms, iOS & Android apps, AI products, e-commerce automation, Arabic-first sites and UI/UX, for businesses in Egypt and the Gulf.';
+  'Hire Islam Badran to build business web platforms, SaaS, AI agents, online stores and Arabic-first websites, for companies in Egypt and the Gulf.';
 
 const areaServed = [
   { '@type': 'Country', name: 'Egypt' },
@@ -130,7 +130,7 @@ const areaServed = [
 
 export default () => ({
   path: '/services/',
-  title: 'Services — web, mobile & AI development',
+  title: 'Services — custom software, SaaS & AI development',
   description,
   styles: ['pages.css'],
   bodyClass: 'page-services',
@@ -173,7 +173,7 @@ export default () => ({
 <section class="page-hero container">
   <p class="eyebrow">Services</p>
   <h1 class="display display--xl">Software that <span class="script">works</span> for your business</h1>
-  <p class="lead">Web platforms, mobile apps and AI products, designed and built end to end, in Arabic, English or both. Here is what you can hire me for.</p>
+  <p class="lead">Web platforms, mobile apps and AI products, in Arabic, English or both. Here is what you can hire me for.</p>
   <div class="btn-row pg-hero-cta">
     <a class="btn btn--light" href="${links.whatsapp('Hi Islam, I’d like to discuss a project with you.')}" target="_blank" rel="noopener">Discuss a project</a>
     <a class="btn btn--ghost" href="#process">How it works</a>

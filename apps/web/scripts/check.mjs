@@ -32,7 +32,8 @@ const errors = [];
 const warns = [];
 const titles = new Map();
 const descs = new Map();
-const files = (await walk(DIST)).filter((f) => f.endsWith('.html'));
+// google<hash>.html proves site ownership to Search Console; it is not a page.
+const files = (await walk(DIST)).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(relative(DIST, f)));
 
 for (const file of files) {
   const page = '/' + relative(DIST, file).replace(/index\.html$/, '');
@@ -77,6 +78,9 @@ for (const f of (await walk(join(DIST, 'css'))).filter((f) => f.endsWith('.css')
   const s = await readFile(f, 'utf8');
   for (const m of s.matchAll(/url\((["']?)(\/[^)"']+)\1\)/g)) if (!exists(m[2])) errors.push(`${relative(DIST, f)}: broken url ${m[2]}`);
 }
+
+// A failed build leaves an empty dist/, which would otherwise pass every rule above.
+if (!files.length) errors.push('no HTML files in dist/: run the build first');
 
 console.log(`Checked ${files.length} HTML files.`);
 warns.forEach((w) => console.warn('  ⚠ ' + w));

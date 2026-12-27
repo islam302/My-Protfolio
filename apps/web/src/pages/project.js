@@ -113,6 +113,7 @@ function page(p, i) {
   const { markup: stageMarkup, used } = stage(p);
   const rest = p.images.gallery.filter((g) => !used.includes(g));
   const isApp = Boolean(p.appCategory);
+  const creditLabel = ['me', 'part'].includes(p.credit.by) ? 'My role' : 'Credit';
 
   const rows = [
     ['Type', p.label],
@@ -120,8 +121,8 @@ function page(p, i) {
     // skip Stack when the platform line already names it (e.g. “React Native · Expo”)
     ...(p.stack && !p.stack.every((t) => p.platform.includes(t)) ? [['Stack', p.stack.join(' · ')]] : []),
     ...(p.facts || []),
-    ['Role', 'Full-stack engineer'],
-    ['Built at', 'ETQAN ++'],
+    [creditLabel, p.credit.role],
+    ...(p.credit.by === 'none' ? [] : [['Built at', 'ETQAN ++']]),
   ];
 
   const trail = [
@@ -143,8 +144,9 @@ function page(p, i) {
       height: p.images.cover.h,
       caption: p.images.cover.alt,
     },
-    creator: { '@id': personId },
-    sourceOrganization: { '@type': 'Organization', name: site.company.name, url: site.company.url },
+    // Only claim what is true: Islam as creator of his own work, ETQAN for team work.
+    ...(p.credit.by === 'me' ? { creator: { '@id': personId } } : p.credit.by === 'part' ? { contributor: { '@id': personId } } : {}),
+    ...(p.credit.by === 'none' ? {} : { sourceOrganization: { '@type': 'Organization', name: site.company.name, url: site.company.url } }),
     genre: p.category,
     keywords: p.chips.join(', '),
     about: p.chips.map((name) => ({ '@type': 'Thing', name })),
@@ -165,6 +167,10 @@ function page(p, i) {
           <h1 class="display case-hero__title">${keepHyphens(p.title)}</h1>
           <p class="lead case-hero__lead">${p.tagline}</p>
           <p class="case-hero__summary">${p.summary}</p>
+          <div class="btn-row case-hero__cta">
+            <a class="btn case-hero__wa" href="${wa}" target="_blank" rel="noopener">Build something like this</a>
+            ${p.live ? html`<a class="link-arrow" href="${p.live}" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>` : ''}
+          </div>
         </div>
         <aside class="ticket-card case-ticket" aria-label="Project facts">
           <p class="case-ticket__key">// ${p.title.toLowerCase()}</p>
@@ -225,15 +231,13 @@ function page(p, i) {
   <section class="section section--paper case-role" aria-labelledby="role">
     <div class="container case-role__grid">
       <div data-reveal>
-        <p class="eyebrow">My role</p>
-        <h2 class="display display--m" id="role">Designed &amp; built at <span class="script">ETQAN</span></h2>
+        <p class="eyebrow">${creditLabel}</p>
+        <h2 class="display display--m" id="role">${p.credit.heading}</h2>
         <div class="prose case-prose">${p.role.map((t) => html`<p>${t}</p>`)}</div>
       </div>
       <div class="case-role__card" data-reveal>
-        <p class="case-role__label">What the work covered</p>
+        <p class="case-role__label">What the project includes</p>
         <ul class="case-role__list">${p.deliverables.map((d) => html`<li>${d}</li>`)}</ul>
-        <p class="case-role__label">Across the stack</p>
-        <ul class="chips"><li class="chip">Front end</li><li class="chip">Back end</li><li class="chip">Integrations</li></ul>
       </div>
     </div>
   </section>
@@ -271,8 +275,8 @@ function page(p, i) {
         <p class="case-cta__text">Tell me what you’re building. I’ll reply with honest next steps.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--dark" href="/contact/">Start a project</a>
-        <a class="btn case-cta__wa" href="${wa}" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn--dark" href="${wa}" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn" href="/contact/#brief">Send a project brief</a>
       </div>
     </div>
   </section>

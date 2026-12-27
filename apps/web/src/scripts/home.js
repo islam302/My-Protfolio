@@ -50,6 +50,7 @@ const ticket = $('ticket');
 const desc = $('desc');
 const hint = $('hint');
 const hello = $('hello');
+const pitch = $('pitch');
 const prevBtn = $('prev');
 const nextBtn = $('next');
 const logo = $('logo');
@@ -333,6 +334,7 @@ function entrance() {
   });
   drops[0].finished.then(() => { if (mode === 'hero' && !busy) startSway(); }).catch(ignore);
   settle(hint.animate([{ opacity: 0 }, { opacity: 0.85 }], { duration: 600, delay: 1800, easing: EASE, fill: 'both' }), hint);
+  settle(pitch.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 500, easing: EASE, fill: 'both' }), pitch);
   settle(hello.animate([{ opacity: 0, transform: 'translateY(20px) rotate(3deg)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 1800, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'both' }), hello);
 }
 

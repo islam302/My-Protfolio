@@ -190,10 +190,10 @@ export default () => {
   <div class="container">
     <div class="pg-head" data-reveal>
       <p class="eyebrow">Before you write</p>
-      <h2 id="examples-title" class="display display--m">See what I’ve <span class="script">built</span></h2>
+      <h2 id="examples-title" class="display display--m">See the <span class="script">work</span></h2>
     </div>
     <div class="pg-proj-grid" data-reveal>
-      ${['agentopia', 'etqan-tutor', 'original-software', 'lmfoundry', 'qalamy-academy', 'teslla-study'].map((s) => projectLink(s))}
+      ${['alreef', 'teslla-study', 'etqan-tutor', 'etqan'].map((s) => projectLink(s))}
     </div>
     <p class="pg-more"><a class="link-arrow" href="/work/">All case studies <span aria-hidden="true">→</span></a></p>
   </div>

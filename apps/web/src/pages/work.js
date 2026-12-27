@@ -2,7 +2,7 @@ import { html, raw, cx, keepHyphens } from '../lib/html.js';
 import { abs, breadcrumbLd, personId, websiteId } from '../lib/seo.js';
 import { projects, categories, cardSrc } from '../data/projects.js';
 import { webpSize } from '../lib/images.js';
-import { crumbs } from '../templates/partials.js';
+import { crumbs, ctaBand } from '../templates/partials.js';
 import { privateWork } from '../data/private-work.js';
 
 /* ------------------------------------------------------------------ helpers
@@ -82,11 +82,11 @@ export default () => {
 
   const trail = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }];
   const description =
-    'Case studies by Islam Badran, full-stack engineer at ETQAN: AI platforms, Quran academy SaaS, e-commerce automation, Arabic-first stores and mobile apps.';
+    'Case studies by software engineer Islam Badran: AI agent platforms, multi-academy SaaS, Arabic-first online stores and company platforms, and how each was built.';
 
   return {
     path: '/work/',
-    title: 'Work — Web, Mobile & AI Case Studies',
+    title: 'Work — SaaS, E-commerce & AI Case Studies',
     description,
     priority: 0.9,
     bodyClass: 'page-work',
@@ -118,12 +118,12 @@ export default () => {
     body: html`
 <section class="page-hero work-hero container">
   ${crumbs(trail)}
-  <p class="eyebrow work-hero__eyebrow">Selected work · ETQAN ++</p>
-  <h1 class="display display--xl">Things I’ve <span class="script">built</span></h1>
-  <p class="lead">Web platforms, mobile apps and AI products, designed and built end to end at ETQAN. Each one has a short case study on what it does and the problem it solves.</p>
+  <p class="eyebrow work-hero__eyebrow">Case studies · ETQAN ++</p>
+  <h1 class="display display--xl">Selected <span class="script">work</span></h1>
+  <p class="lead">Web platforms, online stores and AI products. Each case study covers the problem, what was built and who built it.</p>
   <ul class="work-hero__stats" aria-label="At a glance">
     <li><b>${projects.length}</b> case studies</li>
-    <li><b>${projects.filter((p) => p.kind === 'web').length}</b> web products</li>
+    <li><b>${privateWork.length}</b> private or in progress</li>
     ${projects.some((p) => p.kind === 'mobile') ? html`<li><b>${projects.filter((p) => p.kind === 'mobile').length}</b> mobile apps</li>` : ''}
   </ul>
 </section>
@@ -155,6 +155,8 @@ export default () => {
       ${privateWork.map((w, i) => privateCard(w, i))}
     </ul>
   </div>
-</section>`,
+</section>
+
+${ctaBand('Seen something close to what you need?')}`,
   };
 };

@@ -23,7 +23,7 @@ process.env.PORT ||= '4402';
 
 await rm(COPY, { recursive: true, force: true });
 await mkdir(COPY, { recursive: true });
-for (const part of ['src', 'public', 'scripts', 'package.json']) {
+for (const part of ['src', 'content', 'public', 'scripts', 'package.json']) {
   await cp(join(SRC_APP, part), join(COPY, part), { recursive: true });
 }
 console.log(`[web-api] copied apps/web -> ${COPY}; PUBLIC_API_URL=${process.env.PUBLIC_API_URL}`);

@@ -17,7 +17,7 @@ const themes = [
   {
     name: 'AI products',
     line: 'Platforms where language models and AI agents do real work, with people still in control.',
-    slugs: ['agentopia', 'lmfoundry'],
+    slugs: ['agentopia'],
   },
   {
     name: 'Education',
@@ -26,8 +26,8 @@ const themes = [
   },
   {
     name: 'E-commerce & automation',
-    line: 'Stores, supplier integrations and onboarding that take repetitive work off a seller’s plate.',
-    slugs: ['original-software'],
+    line: 'Arabic-first stores, with the catalogue, checkout and dashboard behind them.',
+    slugs: ['original-software', 'alreef'],
   },
   {
     name: 'Company platforms',
@@ -35,6 +35,9 @@ const themes = [
     slugs: ['etqan'],
   },
 ];
+
+// Written out from the data, so the heading cannot drift from the list below it.
+const count = (n) => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] ?? String(n);
 
 const capabilities = [
   { t: 'Web platforms & SaaS', d: 'Multi-user web apps with accounts, roles, scheduling and the business logic that makes them useful.', ex: 'etqan-tutor' },
@@ -54,15 +57,15 @@ const principles = [
 ];
 
 const description =
-  'About Islam Badran, full-stack software engineer at ETQAN: web platforms, React Native mobile apps and AI products, often Arabic-first, for Egypt and the Gulf.';
+  'Islam Badran (إسلام بدران) is a software engineer and AI solutions consultant in Egypt, co-founder of ETQAN. What he builds, how he works, and his projects.';
 
 export default () => ({
   path: '/about/',
-  title: 'About Islam Badran — full-stack engineer at ETQAN',
+  title: 'About Islam Badran — software engineer & AI consultant',
   description,
   ogType: 'profile',
   image: '/images/og-default.jpg',
-  imageAlt: 'Islam Badran, full-stack software engineer',
+  imageAlt: 'Islam Badran, software engineer and AI solutions consultant',
   styles: ['pages.css'],
   bodyClass: 'page-about',
   priority: 0.8,
@@ -88,7 +91,7 @@ export default () => ({
     <p class="eyebrow">About · ${site.role}</p>
     <h1 class="display display--xl">Islam <span class="pg-nowrap">Badran</span></h1>
     <p class="pg-scribble script" aria-hidden="true">web · mobile · AI</p>
-    <p class="lead">I’m a full-stack software engineer at ${site.company.name}. I build web platforms, mobile apps and AI products, often Arabic-first, for companies in Egypt and the Gulf.</p>
+    <p class="lead">I’m a software engineer and co-founder of ${site.company.name}. I work out what a business needs, then design and build the system for it: web platforms, online stores and AI products.</p>
     <div class="btn-row">
       <a class="btn btn--light" href="${links.whatsapp()}" target="_blank" rel="noopener">Discuss a project</a>
       <a class="btn btn--ghost" href="/work/">See the work</a>
@@ -104,7 +107,8 @@ export default () => ({
     <div class="prose" data-reveal>
       <p class="eyebrow">Who I am</p>
       <h2 id="who" class="display display--m">One engineer, the <span class="script">whole</span> product</h2>
-      <p>I work at <a href="${site.company.url}" target="_blank" rel="noopener">${site.company.name}</a>, a software company that builds websites, mobile apps and custom business software for companies in Egypt and the Gulf, and ships its own product line under the <strong>ETQAN ++</strong> name.</p>
+      <p>Islam Badran (<span lang="ar" dir="rtl">إسلام بدران</span>) is a software engineer and AI solutions consultant based in Egypt, and a co-founder of ETQAN. He designs and builds business software, SaaS platforms, online stores and AI products for companies in Egypt and the Gulf, in Arabic and English.</p>
+      <p>I work with the team at <a href="${site.company.url}" target="_blank" rel="noopener">${site.company.name}</a>, a software company that builds websites, mobile apps and custom business software for companies in Egypt and the Gulf, and ships its own product line under the <strong>ETQAN ++</strong> name.</p>
       <p>My job is to take an idea from a conversation to something people use every day. That means the parts customers see, like the website, the app and the checkout, and the parts they don’t: the database, the integrations and the dashboard your team runs it from.</p>
       <p>A lot of what I build is for Arabic-speaking audiences, so right-to-left layouts and bilingual Arabic/English interfaces are part of the everyday work, not a special request. You can see that across <a href="/work/">the portfolio</a>, from <a href="/work/original-software/">Original Software</a> to <a href="/work/teslla-study/">Teslla Study</a>.</p>
     </div>
@@ -112,12 +116,12 @@ export default () => ({
       <div class="ticket-card">
         <div class="pg-devcard__head">
           <p class="pg-devcard__title">Developer card</p>
-          <p class="pg-devcard__sub">Full-stack // software engineer</p>
+          <p class="pg-devcard__sub">Software engineer // AI solutions</p>
         </div>
         <dl class="rows">
           <div><dt>Name</dt><dd>I. Badran</dd></div>
-          <div><dt>Role</dt><dd>Full-stack engineer</dd></div>
-          <div><dt>Company</dt><dd><a href="${site.company.url}" target="_blank" rel="noopener">${site.company.name}</a></dd></div>
+          <div><dt>Role</dt><dd>Software engineer</dd></div>
+          <div><dt>Co-founder</dt><dd><a href="${site.company.url}" target="_blank" rel="noopener">${site.company.name}</a></dd></div>
           <div><dt>Focus</dt><dd>Web · Mobile · AI</dd></div>
           <div><dt>Based in</dt><dd>${site.location.country}</dd></div>
           <div><dt>IG</dt><dd><a href="${links.instagram}" target="_blank" rel="noopener">@${site.instagram}</a></dd></div>
@@ -132,7 +136,7 @@ export default () => ({
   <div class="container">
     <div class="pg-head" data-reveal>
       <p class="eyebrow">What I work on</p>
-      <h2 id="themes" class="display display--l">Eleven products, <span class="script">five</span> themes</h2>
+      <h2 id="themes" class="display display--l">${count(themes.flatMap((t) => t.slugs).length)} products, <span class="script">${count(themes.length).toLowerCase()}</span> themes</h2>
       <p class="lead">Every project below has its own case study with screenshots and what it does.</p>
     </div>
     <div class="pg-themes">

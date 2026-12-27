@@ -18,16 +18,23 @@ export const PROJECTS = [
 export const ROUTES = [
   { path: '/', h1: /Islam Badran/ },
   { path: '/about/', h1: /Islam Badran/ },
-  { path: '/work/', h1: /Things I’ve built/ },
+  { path: '/work/', h1: /Selected work/ },
   { path: '/services/', h1: /Software that works for your business/ },
   { path: '/contact/', h1: /Let’s build something/ },
   ...PROJECTS.map((p) => ({ path: `/work/${p.slug}/`, h1: new RegExp(`^${p.title}$`) })),
+  { path: '/ar/', h1: /برمجيات تخدم عملك/, lang: 'ar', title: /إسلام بدران/ },
+  { path: '/articles/', h1: /Notes from real projects/ },
+  { path: '/ar/articles/', h1: /مقالات من مشاريع حقيقية/, lang: 'ar' },
+  // One article per language stands for the template; their text changes too often to list them all.
+  { path: '/articles/postgres-row-level-security-fail-closed/', h1: /PostgreSQL row-level security/, title: /PostgreSQL/ },
+  { path: '/ar/articles/excel-to-system/', h1: /من شيت إكسل إلى سيستم/, lang: 'ar', title: /إكسل/ },
 ];
 
 export const PRIMARY_NAV = [
   { label: 'about', path: '/about/' },
   { label: 'work', path: '/work/' },
   { label: 'services', path: '/services/' },
+  { label: 'articles', path: '/articles/' },
   { label: 'contact', path: '/contact/' },
 ];
 

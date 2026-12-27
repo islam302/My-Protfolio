@@ -7,13 +7,18 @@
  *   SITE_URL=https://example.com npm run build
  */
 export const site = {
-  url: (process.env.SITE_URL || 'https://islambadran.com').replace(/\/$/, ''),
+  url: (process.env.SITE_URL || 'https://islambadran.dev').replace(/\/$/, ''),
   name: 'Islam Badran',
+  nameAr: 'إسلام بدران',
   shortName: 'Badran',
-  role: 'Full-stack software engineer',
+  role: 'Software engineer & AI solutions consultant',
+  roleAr: 'مهندس برمجيات واستشاري حلول ذكاء اصطناعي',
   tagline: 'Web platforms, mobile apps and AI products.',
   description:
-    'Islam Badran is a full-stack software engineer at ETQAN building web platforms, mobile apps and AI products for companies in Egypt and the Gulf.',
+    'Islam Badran is a software engineer and AI solutions consultant in Egypt. He builds web platforms, online stores and AI products for companies in Egypt and the Gulf, in Arabic and English.',
+  // Short author bio under every article.
+  bio: 'Software engineer in Egypt and co-founder of ETQAN. I design and build business systems, SaaS platforms and AI products for companies in Egypt and the Gulf.',
+  bioAr: 'مهندس برمجيات من مصر وشريك مؤسس في ETQAN. أصمم وأبني أنظمة الشركات ومنصات SaaS ومنتجات الذكاء الاصطناعي لشركات في مصر والخليج.',
   locale: 'en_US',
   lang: 'en',
   themeColor: '#141936',
@@ -27,6 +32,7 @@ export const site = {
   instagram: 'islam__badran',
   linkedin: 'https://www.linkedin.com/in/islam-badran-39a577225/',
   facebook: 'https://www.facebook.com/profile.php?id=61591731281871',
+  github: 'https://github.com/islam302',
   ogImage: '/images/og-default.jpg',
 };
 
@@ -37,6 +43,7 @@ export const links = {
   instagram: `https://www.instagram.com/${site.instagram}/`,
   linkedin: site.linkedin,
   facebook: site.facebook,
+  github: site.github,
 };
 
 /** Primary navigation — rendered as the white "tag" stickers in the header. */
@@ -44,5 +51,6 @@ export const nav = [
   { label: 'about', href: '/about/' },
   { label: 'work', href: '/work/' },
   { label: 'services', href: '/services/' },
+  { label: 'articles', href: '/articles/' },
   { label: 'contact', href: '/contact/' },
 ];

@@ -5,7 +5,7 @@
 #
 # Build (context = monorepo root):
 #   docker build -f infrastructure/docker/web.Dockerfile \
-#     --build-arg SITE_URL=https://islambadran.com --build-arg PUBLIC_API_URL=/api \
+#     --build-arg SITE_URL=https://islambadran.dev --build-arg PUBLIC_API_URL=/api \
 #     -t portfolio-web:local .
 #
 # Leave PUBLIC_API_URL empty (--build-arg PUBLIC_API_URL=) to get the original,
@@ -35,7 +35,7 @@ COPY packages/validation packages/validation
 COPY apps/web apps/web
 COPY apps/admin apps/admin
 
-ARG SITE_URL=https://islambadran.com
+ARG SITE_URL=https://islambadran.dev
 ARG PUBLIC_API_URL=/api
 ARG ADMIN_API_BASE=/api
 ENV SITE_URL=${SITE_URL} PUBLIC_API_URL=${PUBLIC_API_URL} ADMIN_API_BASE=${ADMIN_API_BASE}

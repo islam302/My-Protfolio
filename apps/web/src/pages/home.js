@@ -11,6 +11,7 @@ import { html, raw } from '../lib/html.js';
 import { site, links, nav } from '../data/site.js';
 import { projects, retinaSrc } from '../data/projects.js';
 import { abs } from '../lib/seo.js';
+import { homeAlternates } from '../lib/i18n.js';
 
 const HERO = '/images/hero';
 const DIVE_CLIP = '/media/hero-dive.mp4';
@@ -123,14 +124,15 @@ function screen(p, i) {
 /* ---------- page ---------- */
 export default () => ({
   path: '/',
-  title: `${site.name} — Full-stack Software Engineer | Web, Mobile & AI`,
+  title: `${site.name} | Software Engineer & AI Consultant in Egypt`,
   description:
-    'Islam Badran is a full-stack software engineer at ETQAN. Explore his case studies: AI agent platforms, Quran-learning SaaS, e-commerce and mobile apps.',
+    'Islam Badran is a software engineer and AI solutions consultant in Egypt. He builds business web platforms, SaaS, online stores and AI products.',
   layout: 'bare',
   bodyClass: 'page-home',
   styles: ['home.css'],
   scripts: ['home.js'],
   priority: 1,
+  alternates: homeAlternates,
   head: html`<link rel="preload" href="${HERO}/plate.webp?v=2" as="image" fetchpriority="high">`,
   jsonLd: [
     {
@@ -147,7 +149,7 @@ export default () => ({
     },
   ],
   body: html`
-<h1 class="home-title">${site.name} <span>— full-stack software engineer</span></h1>
+<h1 class="home-title">${site.name} <span>— software engineer and AI solutions consultant</span></h1>
 
 <div class="stage" id="stage">
   <div class="frame d-fade" id="frame">
@@ -183,6 +185,13 @@ export default () => ({
   <button class="logo" id="logo" type="button" aria-label="Back to start">ISLAM BADRAN</button>
 
   <div class="hint pre" id="hint" aria-hidden="true"><span class="line"></span><span>scroll into the work</span></div>
+  <div class="pitch pre" id="pitch">
+    <p>I build web platforms, online stores and AI products for companies in Egypt and the Gulf, in Arabic and English.</p>
+    <div class="pitch__row">
+      <a class="pitch__cta" href="${links.whatsapp()}" target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <a class="pitch__alt" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+    </div>
+  </div>
   <a class="hello tag pre" id="hello" href="${hrefOf('contact')}">say hello <span aria-hidden="true">→</span></a>
 
   <div class="ticket" id="ticket" aria-live="polite">
@@ -216,6 +225,7 @@ export default () => ({
   <nav aria-label="Site">
     <ul class="home-index__pages">
       ${nav.map((n) => html`<li><a class="tag" href="${n.href}">${n.label}</a></li>`)}
+      <li><a class="tag" href="/ar/" lang="ar" hreflang="ar">العربية</a></li>
       <li><a class="tag tag--accent" href="${links.whatsapp()}" target="_blank" rel="noopener">discuss a project</a></li>
     </ul>
   </nav>

@@ -25,7 +25,7 @@ export const privateWork = [
     kind: 'AI · SaaS',
     status: 'Private product',
     summary:
-      'A multi-tenant RAG chatbot that answers from a curated Q&A bank first, then from uploaded documents, with sources on every reply. It also answers on WhatsApp, and clients manage it from an English/Arabic console: analytics, knowledge sync and the bot’s tone.',
+      'A multi-tenant RAG chatbot that answers only from each client’s own documents, synced data and reviewed answers. Questions it can’t answer go to a review queue, and the reviewed answer joins its knowledge. It also answers on WhatsApp, with an English/Arabic console.',
     stack: ['Django', 'PostgreSQL', 'Celery', 'React', 'TypeScript', 'Docker'],
   },
   {
@@ -48,7 +48,7 @@ export const privateWork = [
   {
     name: 'Etqan CRM',
     kind: 'CRM · Social inbox',
-    status: 'Client demo',
+    status: 'Team demo',
     summary:
       'Every social-media conversation in one inbox, next to the customer’s store orders, with a rules-based auto-reply engine that answers in Arabic and English.',
     stack: ['Django', 'PostgreSQL', 'Tailwind', 'HTMX'],
@@ -64,7 +64,7 @@ export const privateWork = [
   {
     name: 'News Forum',
     kind: 'Media · News portal',
-    status: 'Idea',
+    status: 'Team idea',
     summary:
       'The front end of an Arabic news portal: categories, articles, authors, most-read, photo and video sections, prices and search, right to left throughout.',
     stack: ['Next.js', 'React', 'Tailwind', 'TypeScript'],

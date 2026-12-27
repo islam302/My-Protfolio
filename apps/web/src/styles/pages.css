@@ -198,7 +198,7 @@
 .pg-channel__value { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1; overflow-wrap: anywhere; }
 .pg-channel__num { display: block; white-space: nowrap; }
 .pg-channel__num + .pg-channel__num { margin-top: .15em; }
-.pg-channel--email .pg-channel__value { text-transform: none; font-family: var(--font-sans); font-weight: 800; letter-spacing: -.02em; }
+.pg-channel--email .pg-channel__value { text-transform: none; font-family: var(--font-sans); font-weight: 800; letter-spacing: -.02em; font-size: clamp(1.25rem, 1rem + .9vw, 1.7rem); }
 .pg-channel__note { opacity: .8; }
 .pg-channel__cta { margin-top: auto; padding-top: 12px; font-weight: 700; }
 

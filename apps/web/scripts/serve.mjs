@@ -32,7 +32,7 @@ if (process.argv.includes('--watch')) {
     clearTimeout(timer);
     timer = setTimeout(() => build().catch((e) => console.error(e.message)), 120);
   };
-  for (const d of ['src', 'public']) watch(join(ROOT, d), { recursive: true }, rebuild);
+  for (const d of ['src', 'public', 'content']) watch(join(ROOT, d), { recursive: true }, rebuild);
 }
 
 async function resolve(urlPath) {

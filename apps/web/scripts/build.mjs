@@ -31,12 +31,12 @@ function rss({ site, lang, title, path, items }) {
 function llms({ site, links, pages, projects, articles }) {
   const page = (path) => pages.find((p) => p.path === path);
   const line = (name, path, text) => `- [${name}](${site.url}${path}): ${text}`;
-  const main = [['About', '/about/'], ['Services', '/services/'], ['Custom ERP and CRM systems', '/services/custom-erp-crm/'], ['Work', '/work/'], ['Contact', '/contact/']];
+  const main = [['About', '/about/'], ['Services', '/services/'], ['Custom ERP and CRM systems', '/services/custom-erp-crm/'], ['ERP assistant demo', '/demos/erp-assistant/'], ['Work', '/work/'], ['Contact', '/contact/']];
   return [
     `# ${site.name} (${site.nameAr})`, '', `> ${site.description}`, '',
     `- Role: ${site.role}`, `- Based in: ${site.location.country}. Works in Arabic and English.`, `- Company: ${site.company.name} (${site.company.url})`,
     `- Profiles: ${links.linkedin} , ${links.github}`, '', '## Pages', ...main.map(([n, p]) => line(n, p, page(p).description)), '',
-    '## بالعربية', ...pages.filter((p) => ['/ar/', '/ar/about/'].includes(p.path) || p.path.startsWith('/ar/services/')).map((p) => line(p.title.split(' | ')[p.path === '/ar/' ? 1 : 0], p.path, p.description)), '',
+    '## بالعربية', ...pages.filter((p) => ['/ar/', '/ar/about/', '/ar/demos/erp-assistant/'].includes(p.path) || p.path.startsWith('/ar/services/')).map((p) => line(p.title.split(' | ')[p.path === '/ar/' ? 1 : 0], p.path, p.description)), '',
     '## Case studies', ...projects.map((p) => line(p.title, `/work/${p.slug}/`, p.summary)),
     ...(articles.length ? ['', '## Articles', ...articles.map((a) => line(a.title, a.path, a.summary))] : []), '',
   ].join('\n');

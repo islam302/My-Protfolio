@@ -6,6 +6,9 @@ export const homeAlternates = [{ lang: 'en', path: '/' }, { lang: 'ar', path: '/
 /** hreflang pair of the two About pages. */
 export const aboutAlternates = [{ lang: 'en', path: '/about/' }, { lang: 'ar', path: '/ar/about/' }];
 
+/** hreflang pair of the two custom ERP and CRM service pages. */
+export const erpAlternates = [{ lang: 'en', path: '/services/custom-erp-crm/' }, { lang: 'ar', path: '/ar/services/custom-software/' }];
+
 /** Interface strings for the parts of the layout and article pages that exist in both languages. */
 export const ui = {
   en: {

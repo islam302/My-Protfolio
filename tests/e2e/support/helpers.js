@@ -20,6 +20,7 @@ export const ROUTES = [
   { path: '/about/', h1: /Islam Badran/ },
   { path: '/work/', h1: /Selected work/ },
   { path: '/services/', h1: /Software that works for your business/ },
+  { path: '/services/custom-erp-crm/', h1: /ERP and CRM built around your work/, title: /ERP/ },
   { path: '/contact/', h1: /Let’s build something/ },
   ...PROJECTS.map((p) => ({ path: `/work/${p.slug}/`, h1: new RegExp(`^${p.title}$`) })),
   { path: '/ar/', h1: /برمجيات تخدم عملك/, lang: 'ar', title: /إسلام بدران/ },

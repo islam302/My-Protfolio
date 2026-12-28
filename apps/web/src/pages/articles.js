@@ -112,7 +112,7 @@ function articlePage(a) {
     <p class="eyebrow art-eyebrow">${a.topic}</p>
     <h1 class="art-title">${a.title}</h1>
     <p class="art-summary">${a.summary}</p>
-    <p class="art-byline">${t.by} <a href="/about/" rel="author">${name}</a> · ${t.published} ${time(a.published, a.lang)}${a.updated !== a.published ? html` · ${t.updated} ${time(a.updated, a.lang)}` : ''} · ${t.minutes(a.minutes)}</p>
+    <p class="art-byline">${t.by} <a href="${a.lang === 'ar' ? '/ar/about/' : '/about/'}" rel="author">${name}</a> · ${t.published} ${time(a.published, a.lang)}${a.updated !== a.published ? html` · ${t.updated} ${time(a.updated, a.lang)}` : ''} · ${t.minutes(a.minutes)}</p>
     ${other ? html`<p class="art-switch"><a class="link-arrow" href="${other.path}" lang="${other.lang}" hreflang="${other.lang}">${t.otherLang}</a></p>` : ''}
   </header>
   <div class="section--paper art-paper">
@@ -123,7 +123,7 @@ function articlePage(a) {
       <aside class="art-author" aria-label="${t.author}">
         <img src="/images/hero/cut.webp?v=2" alt="${name}" width="2048" height="1374" loading="lazy" decoding="async">
         <div><p class="art-author__name">${name}</p><p>${a.lang === 'ar' ? site.bioAr : site.bio}</p>
-        <p class="art-author__links"><a class="link-arrow" href="/about/">${t.authorMore}</a> <a class="link-arrow" href="/work/">${t.workMore}</a> <a class="link-arrow" href="${links.linkedin}" target="_blank" rel="noopener me">LinkedIn</a></p></div>
+        <p class="art-author__links"><a class="link-arrow" href="${a.lang === 'ar' ? '/ar/about/' : '/about/'}">${t.authorMore}</a> <a class="link-arrow" href="/work/">${t.workMore}</a> <a class="link-arrow" href="${links.linkedin}" target="_blank" rel="noopener me">LinkedIn</a></p></div>
       </aside>
     </div>
   </div>

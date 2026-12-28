@@ -36,7 +36,7 @@ function llms({ site, links, pages, projects, articles }) {
     `# ${site.name} (${site.nameAr})`, '', `> ${site.description}`, '',
     `- Role: ${site.role}`, `- Based in: ${site.location.country}. Works in Arabic and English.`, `- Company: ${site.company.name} (${site.company.url})`,
     `- Profiles: ${links.linkedin} , ${links.github}`, '', '## Pages', ...main.map(([n, p]) => line(n, p, page(p).description)), '',
-    '## بالعربية', ...pages.filter((p) => p.path === '/ar/' || p.path.startsWith('/ar/services/')).map((p) => line(p.title.split(' | ')[p.path === '/ar/' ? 1 : 0], p.path, p.description)), '',
+    '## بالعربية', ...pages.filter((p) => ['/ar/', '/ar/about/'].includes(p.path) || p.path.startsWith('/ar/services/')).map((p) => line(p.title.split(' | ')[p.path === '/ar/' ? 1 : 0], p.path, p.description)), '',
     '## Case studies', ...projects.map((p) => line(p.title, `/work/${p.slug}/`, p.summary)),
     ...(articles.length ? ['', '## Articles', ...articles.map((a) => line(a.title, a.path, a.summary))] : []), '',
   ].join('\n');

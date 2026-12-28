@@ -1,5 +1,6 @@
 import { html, raw } from '../lib/html.js';
 import { abs, breadcrumbLd, personId } from '../lib/seo.js';
+import { aboutAlternates } from '../lib/i18n.js';
 import { site, links } from '../data/site.js';
 import { getProject } from '../data/projects.js';
 import { crumbs, projectLink, ctaBand } from '../templates/partials.js';
@@ -63,6 +64,7 @@ export default () => ({
   path: '/about/',
   title: 'About Islam Badran — software engineer & AI consultant',
   description,
+  alternates: aboutAlternates,
   ogType: 'profile',
   image: '/images/og-default.jpg',
   imageAlt: 'Islam Badran, software engineer and AI solutions consultant',

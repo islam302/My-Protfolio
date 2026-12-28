@@ -6,7 +6,7 @@ const ARTICLE = '/ar/articles/excel-to-system/';
 
 test('an article links to its author, a real project, WhatsApp and the brief', async ({ page }) => {
   await page.goto(ARTICLE);
-  await expect(page.locator('.art-byline a[rel="author"]')).toHaveAttribute('href', '/about/');
+  await expect(page.locator('.art-byline a[rel="author"]')).toHaveAttribute('href', '/ar/about/');
   await expect(page.locator('.art-projects a')).toHaveAttribute('href', '/work/alreef/');
   const wa = page.locator('.art-cta a[href^="https://wa.me/"]');
   // The prefilled message names the article, so a lead shows where it came from.

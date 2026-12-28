@@ -31,7 +31,7 @@ function rss({ site, lang, title, path, items }) {
 function llms({ site, links, pages, projects, articles }) {
   const page = (path) => pages.find((p) => p.path === path);
   const line = (name, path, text) => `- [${name}](${site.url}${path}): ${text}`;
-  const main = [['About', '/about/'], ['Services', '/services/'], ['Work', '/work/'], ['Contact', '/contact/']];
+  const main = [['About', '/about/'], ['Services', '/services/'], ['Custom ERP and CRM systems', '/services/custom-erp-crm/'], ['Work', '/work/'], ['Contact', '/contact/']];
   return [
     `# ${site.name} (${site.nameAr})`, '', `> ${site.description}`, '',
     `- Role: ${site.role}`, `- Based in: ${site.location.country}. Works in Arabic and English.`, `- Company: ${site.company.name} (${site.company.url})`,

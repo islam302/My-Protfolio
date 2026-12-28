@@ -23,6 +23,7 @@ export const services = [
     who: 'Businesses that have outgrown spreadsheets and WhatsApp groups, or founders turning a service into a product.',
     get: ['Customer-facing web app with accounts and roles', 'Admin dashboard to manage users, content and data', 'Hosting, deployment and a handover walkthrough'],
     examples: ['etqan-tutor', 'qalamy-academy'],
+    more: { label: 'Custom ERP & CRM systems in detail', path: '/services/custom-erp-crm/' },
   },
   {
     id: 'mobile-apps',
@@ -196,6 +197,7 @@ export default () => ({
           <h3 id="${s.id}-t" class="pg-service__title">${s.name}</h3>
           <p class="pg-service__intro">${s.intro}</p>
           <p class="pg-service__who"><strong>Good for:</strong> ${s.who}</p>
+          ${s.more ? html`<p class="pg-more"><a class="link-arrow" href="${s.more.path}">${s.more.label} <span aria-hidden="true">→</span></a></p>` : ''}
         </div>
         <div class="pg-service__side">
           <h4 class="pg-label">What you get</h4>

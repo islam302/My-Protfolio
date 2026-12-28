@@ -1,12 +1,7 @@
-import { html } from '../lib/html.js';
-import { abs, breadcrumbLd, personId, websiteId } from '../lib/seo.js';
-import { site, links } from '../data/site.js';
-import { articlesIn } from '../data/articles.js';
-import { crumbs, projectLink } from '../templates/partials.js';
+import { erpAlternates } from '../lib/i18n.js';
+import { servicePage } from '../templates/service-page.js';
 
 /* /ar/services/<slug>/: one Arabic page per service people search for by name. Written in Arabic, not translated. */
-
-const countries = ['مصر', 'السعودية', 'الإمارات', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 
 export const arServices = [
   {
@@ -42,7 +37,7 @@ export const arServices = [
       { q: 'هل تكمل مشروعًا بدأه مبرمج آخر؟', a: 'ممكن، بعد مراجعة الكود أولًا. بعد المراجعة أقول لك هل الأوفر أن نكمل عليه أم نعيد بناء جزء منه.' },
       { q: 'هل تعمل مع شركات في الخليج؟', a: 'نعم، عن بُعد من مصر. المتابعة بالمكالمات وواتساب، وترى التقدم في نسخ تفتحها بنفسك.' },
     ],
-    projects: ['alreef', 'etqan-tutor', 'etqan'], related: ['excel-to-system', 'uae-e-invoicing-2027'],
+    projects: ['alreef', 'etqan-tutor', 'etqan'], related: ['stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
   },
   {
     slug: 'whatsapp-ai', type: 'ai', name: 'شات بوت واتساب بالذكاء الاصطناعي',
@@ -80,82 +75,14 @@ export const arServices = [
 
 export const arServicePath = (slug) => `/ar/services/${slug}/`;
 
-function servicePage(s) {
-  const path = arServicePath(s.slug);
-  const trail = [{ name: 'الرئيسية', path: '/ar/' }, { name: s.name, path }];
-  const others = arServices.filter((o) => o !== s);
-  const related = s.related.map((slug) => {
-    const a = articlesIn('ar').find((x) => x.slug === slug);
-    if (!a) throw new Error(`${path}: unknown article "${slug}"`);
-    return a;
-  });
-  return {
-    path, lang: 'ar', fullTitle: true, priority: 0.9, title: s.title, description: s.description,
-    styles: ['pages.css'], bodyClass: 'page-ar', imageAlt: 'إسلام بدران، مهندس برمجيات',
-    jsonLd: [
-      { '@type': 'WebPage', '@id': `${abs(path)}#page`, url: abs(path), name: s.name, description: s.description, inLanguage: 'ar', isPartOf: { '@id': websiteId }, mainEntity: { '@id': `${abs(path)}#service` } },
-      { '@type': 'Service', '@id': `${abs(path)}#service`, name: s.name, description: s.lead, url: abs(path), provider: { '@id': personId }, areaServed: countries.map((name) => ({ '@type': 'Country', name })), availableLanguage: ['ar', 'en'] },
-      breadcrumbLd(trail),
-    ],
-    body: html`
-<section class="page-hero container">
-  ${crumbs(trail)}
-  <h1 class="display display--xl display-ar">${s.h1[0]}<span class="script">${s.h1[1]}</span>${s.h1[2]}</h1>
-  <p class="lead">${s.lead}</p>
-  <div class="btn-row pg-hero-cta">
-    <a class="btn btn--light" href="${links.whatsapp(s.ask)}" target="_blank" rel="noopener">راسلني على واتساب</a>
-    <a class="btn btn--ghost" href="/contact/?type=${s.type}#brief">ابعت تفاصيل المشروع</a>
-  </div>
-</section>
+const text = {
+  countries: ['مصر', 'السعودية', 'الإمارات', 'الكويت', 'قطر', 'البحرين', 'عُمان'], trail: [{ name: 'الرئيسية', path: '/ar/' }],
+  message: 'راسلني على واتساب', brief: 'ابعت تفاصيل المشروع', when: 'متى تحتاجه؟', whenNot: 'ومتى لا تحتاجه؟', parts: 'ماذا يشمل؟',
+  faq: 'أسئلة متكررة', read: 'اقرأ قبل أن تقرر', other: 'خدمة أخرى: ', work: 'من الأعمال', start: 'ابدأ مشروعك', cta: 'احكيلي شغلك ماشي إزاي',
+};
 
-<section class="section section--paper" aria-labelledby="signs">
-  <div class="container">
-    <div class="pg-service">
-      <div class="pg-service__main">
-        <h2 id="signs" class="pg-service__title">متى تحتاجه؟</h2>
-        <ul class="pg-checks pg-checks--lg">${s.signs.map((x) => html`<li>${x}</li>`)}</ul>
-      </div>
-      <div class="pg-service__side"><h2 class="pg-label">ومتى لا تحتاجه؟</h2><p class="pg-service__who">${s.not}</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="parts">
-  <div class="container">
-    <div class="pg-head"><h2 id="parts" class="display display--l display-ar">ماذا يشمل؟</h2></div>
-    <ul class="grid grid--3" role="list">${s.parts.map((p) => html`<li class="pg-cap"><h3 class="h3">${p.t}</h3><p class="muted">${p.d}</p></li>`)}</ul>
-  </div>
-</section>
-
-<section class="section section--deep" id="faq" aria-labelledby="faq-title">
-  <div class="container pg-faq-wrap">
-    <div class="pg-head"><h2 id="faq-title" class="display display--l display-ar">أسئلة متكررة</h2></div>
-    <div class="pg-faq">${s.faq.map((f, i) => html`<details class="pg-faq__item"${i === 0 ? ' open' : ''}><summary><h3 class="pg-faq__q">${f.q}</h3><span class="pg-faq__icon" aria-hidden="true"></span></summary><div class="pg-faq__a"><p>${f.a}</p></div></details>`)}</div>
-  </div>
-</section>
-
-<section class="section section--paper" aria-labelledby="more">
-  <div class="container">
-    <div class="pg-service">
-      <div class="pg-service__main">
-        <h2 id="more" class="pg-service__title">اقرأ قبل أن تقرر</h2>
-        <ul class="pg-checks pg-checks--lg">
-          ${related.map((a) => html`<li><a href="${a.path}">${a.title}</a></li>`)}
-          ${others.map((o) => html`<li>خدمة أخرى: <a href="${arServicePath(o.slug)}">${o.name}</a></li>`)}
-        </ul>
-      </div>
-      <div class="pg-service__side"><h2 class="pg-label">من الأعمال</h2><div class="pg-proj-list" lang="en" dir="ltr">${s.projects.map((p) => projectLink(p))}</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band" aria-label="ابدأ مشروعك">
-  <div class="container">
-    <p class="cta-band__title display-ar">احكيلي شغلك ماشي إزاي</p>
-    <div class="btn-row"><a class="btn btn--dark" href="${links.whatsapp(s.ask)}" target="_blank" rel="noopener">راسلني على واتساب</a><a class="btn" href="${links.email}">${site.email}</a></div>
-  </div>
-</section>`,
-  };
-}
-
-export default () => arServices.map(servicePage);
+export default () => arServices.map((s) => servicePage({
+  s, text, lang: 'ar', path: arServicePath(s.slug), imageAlt: 'إسلام بدران، مهندس برمجيات',
+  alternates: s.slug === 'custom-software' ? erpAlternates : [],
+  others: arServices.filter((o) => o !== s).map((o) => ({ name: o.name, path: arServicePath(o.slug) })),
+}));

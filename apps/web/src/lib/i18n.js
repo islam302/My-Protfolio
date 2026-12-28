@@ -3,6 +3,9 @@ import { nav } from '../data/site.js';
 /** hreflang pair of the two home pages. */
 export const homeAlternates = [{ lang: 'en', path: '/' }, { lang: 'ar', path: '/ar/' }];
 
+/** hreflang pair of the two About pages. */
+export const aboutAlternates = [{ lang: 'en', path: '/about/' }, { lang: 'ar', path: '/ar/about/' }];
+
 /** Interface strings for the parts of the layout and article pages that exist in both languages. */
 export const ui = {
   en: {
@@ -21,9 +24,10 @@ export const ui = {
     dir: 'rtl', locale: 'ar_EG', home: 'الرئيسية', homePath: '/ar/', skip: 'انتقل إلى المحتوى', menu: 'القائمة', homeLabel: 'الصفحة الرئيسية',
     discuss: 'ناقش مشروعك', hello: 'أهلًا إسلام، عايز أناقش مشروع.', navLabel: 'القائمة الرئيسية', footLabel: 'روابط أسفل الصفحة',
     nav: [
+      { label: 'من أنا', href: '/ar/about/' },
       { label: 'المقالات', href: '/ar/articles/' },
       { label: 'الأعمال', href: '/work/', hreflang: 'en' },
-      { label: 'الخدمات', href: '/services/', hreflang: 'en' },
+      { label: 'الخدمات', href: '/ar/#services' },
       { label: 'تواصل', href: '/contact/', hreflang: 'en' },
     ],
     footEyebrow: 'عندك مشروع؟', footBig: ['خلّينا نتكلم عن ', 'مشروعك', '.'], whatsapp: 'راسلني على واتساب',

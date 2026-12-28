@@ -134,11 +134,12 @@
 .pg-service__side .pg-proj-list { margin-bottom: 22px; }
 .pg-service__cta { justify-self: start; }
 .pg-checks { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
-.pg-checks li { position: relative; padding-left: 28px; }
+.pg-checks li { position: relative; padding-inline-start: 28px; }
 .pg-checks li::before {
-  content: ''; position: absolute; left: 2px; top: .38em; width: 14px; height: 8px;
+  content: ''; position: absolute; inset-inline-start: 2px; top: .38em; width: 14px; height: 8px;
   border-left: 2.5px solid var(--blue-500); border-bottom: 2.5px solid var(--blue-500); transform: rotate(-45deg);
 }
+.pg-checks--lg { gap: 14px; margin: 22px 0 0; font-size: 1.08em; }
 @media (min-width: 900px) {
   .pg-service { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
@@ -165,7 +166,7 @@
 .pg-faq__item[open] .pg-faq__icon { background: var(--sky); color: var(--navy-900); border-color: var(--sky); }
 .pg-faq__item[open] .pg-faq__icon::after { transform: rotate(0deg); }
 .pg-faq__item summary:hover .pg-faq__icon { border-color: var(--fg); }
-.pg-faq__a { padding: 0 48px 24px 0; color: var(--fg-2); max-width: 68ch; }
+.pg-faq__a { padding-block: 0 24px; padding-inline: 0 48px; color: var(--fg-2); max-width: 68ch; }
 .pg-faq__links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; font-size: var(--step--1); }
 .pg-faq__links a, .pg-head .muted a, .pg-brief-intro a { color: var(--fg); }
 

@@ -195,7 +195,7 @@ export const projects = [
 const caseStudies = {
   agentopia: {
     seo: {
-      title: 'Agentopia — AI Agent Orchestration Platform Case Study',
+      title: 'Agentopia — AI Agent Orchestration Platform',
       description: 'How Agentopia organises AI agents like a company: AI employees in a virtual office, a manager that plans the work, and output reviewed before it ships.',
     },
     facts: [['Works with', 'Claude Code · OpenAI Codex']],
@@ -225,7 +225,7 @@ const caseStudies = {
 
   'etqan-tutor': {
     seo: {
-      title: 'Etqan Tutor — Quran Academy Management SaaS Case Study',
+      title: 'Etqan Tutor — Quran Academy Management SaaS',
       description: 'Etqan Tutor runs a whole online Quran school in one platform: students, teachers, lessons, attendance, payments and progress tracked surah by surah.',
     },
     facts: [['Languages', 'English · Arabic']],
@@ -255,7 +255,7 @@ const caseStudies = {
 
   'original-software': {
     seo: {
-      title: 'Original Software — Arabic-First Software Licence Store Case Study',
+      title: 'Original Software — Arabic Licence Store',
       description: 'Original Software is an Arabic-first web store for genuine software licences, built for companies, banks and government buyers, with a three-step buying flow.',
     },
     facts: [['Languages', 'Arabic · English']],
@@ -285,7 +285,7 @@ const caseStudies = {
 
   lmfoundry: {
     seo: {
-      title: 'LMFoundry — Enterprise LLM & AI Agent Platform Case Study',
+      title: 'LMFoundry — Enterprise LLM & Agent Platform',
       description: 'LMFoundry is one place to build, fine-tune and run language models and AI agents, deployed in the cloud, on-premise or at the edge. An enterprise AI case study.',
     },
     overview: [
@@ -314,7 +314,7 @@ const caseStudies = {
 
   'qalamy-academy': {
     seo: {
-      title: 'Qalamy Academy — Live Online Quran & Arabic Academy Case Study',
+      title: 'Qalamy Academy — Online Quran Academy',
       description: 'Qalamy Academy offers live one-to-one Quran, tajweed and Arabic lessons for children and adults, running on top of the Etqan Tutor academy platform.',
     },
     facts: [['Languages', 'English · Arabic']],
@@ -344,7 +344,7 @@ const caseStudies = {
 
   'teslla-study': {
     seo: {
-      title: 'Teslla Study — Bilingual Turkish University Admissions Case Study',
+      title: 'Teslla Study — Bilingual University Guide',
       description: 'Teslla Study is a bilingual Arabic and English website that guides students into Turkish universities, from free consultation to the acceptance letter.',
     },
     facts: [['Languages', 'Arabic · English']],
@@ -374,7 +374,7 @@ const caseStudies = {
 
   alreef: {
     seo: {
-      title: 'Alreef E-commerce — Arabic-First Honey Store & Operations Case Study',
+      title: 'Alreef — Arabic Online Store & Dashboard',
       description: 'Alreef is an Arabic-first online store for an Egyptian honey brand: a React storefront, a Django REST API with FEFO stock, and an operations dashboard.',
     },
     facts: [['Language', 'Arabic (RTL)'], ['Built with', 'React · Django REST Framework']],
@@ -404,7 +404,7 @@ const caseStudies = {
 
   etqan: {
     seo: {
-      title: 'ETQAN — Software Company Website & Admin Dashboard Case Study',
+      title: 'ETQAN — Company Website & Admin Dashboard',
       description: 'The ETQAN company website and admin dashboard: services, projects and a clear path to start a project, with leads, clients and projects managed in one place.',
     },
     facts: [['Languages', 'English · Arabic']],

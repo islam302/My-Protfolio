@@ -4,6 +4,7 @@ import { homeAlternates } from '../lib/i18n.js';
 import { site, links } from '../data/site.js';
 import { projectLink } from '../templates/partials.js';
 import { articlesIn } from '../data/articles.js';
+import { arServicePath } from './ar-services.js';
 
 /* /ar/: the Arabic home page. Written in Arabic, not a translation of the English pages. */
 
@@ -14,7 +15,7 @@ const hello = 'أهلًا إسلام، عايز أناقش مشروع.';
 
 const services = [
   {
-    id: 'systems', type: 'web', name: 'أنظمة الشركات والبرامج المخصصة',
+    id: 'systems', type: 'web', page: 'custom-software', name: 'أنظمة الشركات والبرامج المخصصة',
     text: 'سيستم واحد بدل ملفات الإكسل وجروبات الواتساب: عملاء وطلبات ومخزون وتقارير، بصلاحيات واضحة لكل موظف.',
     fit: 'مناسب لشركة كبر شغلها على الأدوات اليدوية، أو عندها نظام قديم محتاج تطوير أو ربط.',
     projects: ['alreef', 'etqan'],
@@ -26,7 +27,7 @@ const services = [
     projects: ['etqan-tutor', 'qalamy-academy'],
   },
   {
-    id: 'ai', type: 'ai', name: 'وكلاء الذكاء الاصطناعي وربطه بأنظمتك',
+    id: 'ai', type: 'ai', page: 'whatsapp-ai', pageLabel: 'شات بوت واتساب بالتفصيل', name: 'وكلاء الذكاء الاصطناعي وربطه بأنظمتك',
     text: 'مساعد يجاوب من ملفات شركتك مع ذكر المصدر، أو وكيل ينفذ مهمة محددة، ومعه خطوة مراجعة بشرية قبل أي قرار مهم.',
     fit: 'مناسب لفريق يكرر نفس الردود أو نفس الخطوات كل يوم.',
     projects: ['agentopia'],
@@ -80,6 +81,7 @@ export default () => {
           <h3 id="${s.id}-t" class="pg-service__title">${s.name}</h3>
           <p class="pg-service__intro">${s.text}</p>
           <p class="pg-service__who">${s.fit}</p>
+          ${s.page ? html`<p class="pg-more"><a class="link-arrow" href="${arServicePath(s.page)}">${s.pageLabel || 'تفاصيل الخدمة'}</a></p>` : ''}
         </div>
         <div class="pg-service__side">
           <h4 class="pg-label">أمثلة</h4>

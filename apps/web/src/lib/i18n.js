@@ -23,7 +23,7 @@ export const ui = {
     nav: [
       { label: 'المقالات', href: '/ar/articles/' },
       { label: 'الأعمال', href: '/work/', hreflang: 'en' },
-      { label: 'الخدمات', href: '/services/', hreflang: 'en' },
+      { label: 'الخدمات', href: '/ar/#services' },
       { label: 'تواصل', href: '/contact/', hreflang: 'en' },
     ],
     footEyebrow: 'عندك مشروع؟', footBig: ['خلّينا نتكلم عن ', 'مشروعك', '.'], whatsapp: 'راسلني على واتساب',

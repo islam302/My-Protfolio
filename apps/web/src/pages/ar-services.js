@@ -37,7 +37,7 @@ export const arServices = [
       { q: 'هل تكمل مشروعًا بدأه مبرمج آخر؟', a: 'ممكن، بعد مراجعة الكود أولًا. بعد المراجعة أقول لك هل الأوفر أن نكمل عليه أم نعيد بناء جزء منه.' },
       { q: 'هل تعمل مع شركات في الخليج؟', a: 'نعم، عن بُعد من مصر. المتابعة بالمكالمات وواتساب، وترى التقدم في نسخ تفتحها بنفسك.' },
     ],
-    projects: ['alreef', 'etqan-tutor', 'etqan'], related: ['stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
+    projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/ar/demos/erp-assistant/', label: 'جرّب مساعد الـ ERP بنفسك' }, related: ['ai-erp-data-permissions', 'stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
   },
   {
     slug: 'whatsapp-ai', type: 'ai', name: 'شات بوت واتساب بالذكاء الاصطناعي',

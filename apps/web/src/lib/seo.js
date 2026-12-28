@@ -28,7 +28,7 @@ export function personLd() {
     address: { '@type': 'PostalAddress', addressCountry: site.location.countryCode },
     knowsLanguage: ['ar', 'en'],
     knowsAbout: [
-      'Software engineering', 'Software architecture', 'Back-end development', 'SaaS development', 'Multi-tenant applications',
+      'Software engineering', 'Software architecture', 'Back-end development', 'SaaS development', 'Multi-tenant applications', 'ERP systems',
       'AI agents', 'Retrieval-augmented generation', 'API integration', 'Business process automation', 'E-commerce', 'Arabic-first (RTL) interfaces',
     ],
     // Only profiles Islam owns.

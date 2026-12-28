@@ -69,6 +69,7 @@ export function servicePage({ s, text, lang, path, alternates = [], others = [],
         <h2 id="more" class="pg-service__title">${text.read}</h2>
         <ul class="pg-checks pg-checks--lg">
           ${related.map((a) => html`<li><a href="${a.path}">${a.title}</a></li>`)}
+          ${s.demo ? html`<li><a href="${s.demo.path}">${s.demo.label}</a></li>` : ''}
           ${others.map((o) => html`<li>${text.other}<a href="${o.path}">${o.name}</a></li>`)}
         </ul>
       </div>

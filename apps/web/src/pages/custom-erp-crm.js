@@ -42,7 +42,7 @@ const service = {
     { q: 'Can you move our data from Excel?', a: 'Yes, after cleaning it. A customer written three different ways has to become one customer before the move, or the mess moves too.' },
     { q: 'Do you work with companies in the Gulf?', a: 'Yes, remotely from Egypt. We talk by call and WhatsApp, and you follow progress in working versions you open yourself.' },
   ],
-  projects: ['alreef', 'etqan-tutor', 'etqan'], related: ['stock-reservations-expiry-dates', 'postgres-row-level-security-fail-closed'],
+  projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/demos/erp-assistant/', label: 'Try the ERP assistant demo' }, related: ['ai-erp-data-permissions', 'stock-reservations-expiry-dates', 'postgres-row-level-security-fail-closed'],
 };
 
 export default () => servicePage({

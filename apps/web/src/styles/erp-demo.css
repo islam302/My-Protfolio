@@ -1,0 +1,42 @@
+/* /demos/erp-assistant/ (both languages). Uses logical properties, so it works in RTL as is. */
+.erp { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.erp[hidden] { display: none; }
+.erp-panel { background: var(--white); border-radius: var(--radius-lg); padding: clamp(18px, 3vw, 36px); display: grid; gap: 16px; box-shadow: 0 12px 34px rgba(20, 25, 54, .08); }
+.erp-panel > h2:not(:first-child) { margin-top: 12px; }
+.erp .pg-label { margin: 0; }
+.erp-roles { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.erp-roles legend { margin-bottom: 10px; }
+.erp-roles label { position: relative; cursor: pointer; }
+.erp-roles input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.erp-roles span, .erp-chips button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 15px; text-align: start; }
+.erp-roles span { font-weight: 700; }
+.erp-roles input:checked + span { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.erp-roles input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.erp-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.erp-chips button { background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .2s; }
+.erp-chips button:hover { border-color: var(--blue-700); }
+.erp-form { display: grid; gap: 8px; }
+.erp-form div { display: flex; gap: 8px; }
+.erp-form input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--ink-2); border-radius: 12px; background: var(--white); color: var(--ink); font: inherit; font-size: 16px; }
+.erp-chat { display: grid; gap: 10px; min-height: 150px; align-content: start; }
+.erp-question { font-weight: 700; }
+.erp-answer { padding: 14px 18px; border-radius: 14px; background: var(--sky); display: grid; gap: 8px; }
+.erp-answer ul { list-style: none; display: grid; gap: 4px; }
+.erp-answer--denied, .erp-answer--refused, .erp-answer--invalid { background: #fbe3e4; }
+.erp-answer--waiting { background: #fdf0cf; }
+.erp-answer--unknown { background: var(--paper); }
+.erp-note, .erp-log { font-size: 14px; color: var(--ink-2); }
+.erp code { font: 600 13px/1.5 ui-monospace, Consolas, monospace; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.erp-scroll { overflow-x: auto; }
+.erp table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.erp :is(th, td) { padding: 9px 8px; text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.erp tbody th { white-space: normal; }
+.erp thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.erp-list { list-style: none; display: grid; gap: 10px; outline: 0; }
+.erp-list .btn { min-height: 44px; margin-top: 8px; }
+.erp-reset { justify-self: start; min-height: 44px; border: 0; background: none; color: var(--blue-700); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.erp-honest { margin-top: 28px; max-width: 75ch; color: var(--fg-2); }
+.erp-more { margin: 48px 0 14px; }
+.erp-more + .pg-checks li::before { color: var(--sky); border-color: var(--sky); }
+@media (max-width: 860px) { .erp { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .erp table { font-size: 14px; } .erp :is(th, td) { padding-inline: 5px; } }

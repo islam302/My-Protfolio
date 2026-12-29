@@ -225,6 +225,7 @@ export default () => ({
   <nav aria-label="Site">
     <ul class="home-index__pages">
       ${nav.map((n) => html`<li><a class="tag" href="${n.href}">${n.label}</a></li>`)}
+      <li><a class="tag" href="/services/custom-erp-crm/">custom ERP &amp; CRM</a></li>
       <li><a class="tag" href="/ar/" lang="ar" hreflang="ar">العربية</a></li>
       <li><a class="tag tag--accent" href="${links.whatsapp()}" target="_blank" rel="noopener">discuss a project</a></li>
     </ul>

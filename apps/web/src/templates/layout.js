@@ -72,6 +72,7 @@ export function footer(lang = 'en') {
       <ul>
         <li><a href="${t.homePath}">${t.home}</a></li>
         ${t.nav.map((n) => html`<li><a href="${n.href}">${n.label[0].toUpperCase() + n.label.slice(1)}</a></li>`)}
+        <li><a href="${t.erp.path}">${t.erp.label}</a></li>
         <li>${lang === 'en' ? html`<a href="/ar/" lang="ar" hreflang="ar">العربية</a>` : html`<a href="/" lang="en" hreflang="en">English</a>`}</li>
       </ul>
     </nav>

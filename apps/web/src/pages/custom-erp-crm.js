@@ -11,7 +11,7 @@ const text = {
 };
 
 const service = {
-  type: 'web', name: 'Custom ERP & CRM development',
+  type: 'web', updated: '2026-12-30', name: 'Custom ERP & CRM development',
   title: 'Custom ERP & CRM Developer in Egypt & the Gulf | Islam Badran',
   description: 'Custom ERP and CRM systems for companies in Egypt and the Gulf: stock, orders, customers and reports, with AI where it helps. And when to buy instead.',
   h1: ['ERP and CRM ', 'built around', ' your work'],
@@ -42,7 +42,7 @@ const service = {
     { q: 'Can you move our data from Excel?', a: 'Yes, after cleaning it. A customer written three different ways has to become one customer before the move, or the mess moves too.' },
     { q: 'Do you work with companies in the Gulf?', a: 'Yes, remotely from Egypt. We talk by call and WhatsApp, and you follow progress in working versions you open yourself.' },
   ],
-  projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/demos/erp-assistant/', label: 'Try the ERP assistant demo' }, related: ['ai-erp-data-permissions', 'stock-reservations-expiry-dates', 'postgres-row-level-security-fail-closed'],
+  projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/demos/erp-assistant/', label: 'Try the ERP assistant demo' }, related: ['custom-or-ready-made-erp', 'ai-erp-data-permissions', 'stock-reservations-expiry-dates', 'postgres-row-level-security-fail-closed'],
 };
 
 export default () => servicePage({

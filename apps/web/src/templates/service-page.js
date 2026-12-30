@@ -18,7 +18,7 @@ export function servicePage({ s, text, lang, path, alternates = [], others = [],
     return a;
   });
   return {
-    path, lang, alternates, fullTitle: true, priority: 0.9, title: s.title, description: s.description,
+    path, lang, alternates, fullTitle: true, priority: 0.9, lastmod: s.updated, title: s.title, description: s.description,
     styles: ['pages.css'], bodyClass: ar ? 'page-ar' : 'page-service', ...(imageAlt && { imageAlt }),
     jsonLd: [
       { '@type': 'WebPage', '@id': `${abs(path)}#page`, url: abs(path), name: s.name, description: s.description, inLanguage: lang, isPartOf: { '@id': websiteId }, mainEntity: { '@id': `${abs(path)}#service` } },

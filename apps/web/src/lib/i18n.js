@@ -24,7 +24,7 @@ export const ui = {
     otherLang: 'اقرأ بالعربية', author: 'About the author', authorMore: 'More about Islam', workMore: 'See the work',
     projects: 'From real projects', related: 'Keep reading', all: 'All articles',
     ctaTitle: 'Working on something like this?', ctaText: 'Send me two lines about it. I’ll tell you what I would do first.',
-    brief: 'Send a project brief', service: 'See the service',
+    ask: 'Dealing with this now? Ask me on WhatsApp', brief: 'Send a project brief', service: 'See the service',
     wa: (t) => `Hi Islam, I read your article “${t}” and I’d like to discuss a project.`,
   },
   ar: {
@@ -44,7 +44,7 @@ export const ui = {
     otherLang: 'Read in English', author: 'عن الكاتب', authorMore: 'المزيد عن إسلام', workMore: 'شاهد الأعمال',
     projects: 'من مشاريع حقيقية', related: 'اقرأ أيضًا', all: 'كل المقالات',
     ctaTitle: 'بتفكّر في مشروع شبه ده؟', ctaText: 'ابعتلي سطرين عن فكرتك، وهقولك أول خطوة كنت هبدأ بيها.',
-    brief: 'ابعت تفاصيل المشروع', service: 'تفاصيل الخدمة',
+    ask: 'عندك نفس المشكلة؟ اسألني على واتساب', brief: 'ابعت تفاصيل المشروع', service: 'تفاصيل الخدمة',
     wa: (t) => `أهلًا إسلام، قرأت مقال «${t}» وعايز أناقش مشروع.`,
   },
 };

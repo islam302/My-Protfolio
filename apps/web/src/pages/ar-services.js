@@ -5,7 +5,7 @@ import { servicePage } from '../templates/service-page.js';
 
 export const arServices = [
   {
-    slug: 'custom-software', updated: '2026-12-30', type: 'web', name: 'برمجة سيستم ERP أو CRM خاص',
+    slug: 'custom-software', updated: '2027-01-01', type: 'web', name: 'برمجة سيستم ERP أو CRM خاص',
     title: 'مطوّر أنظمة ERP وCRM خاصة للشركات | إسلام بدران',
     description: 'برمجة سيستم ERP أو CRM خاص لشركتك في مصر والخليج: مخازن وطلبات وعملاء وتقارير، ومعها الذكاء الاصطناعي. ومتى يكفيك برنامج جاهز.',
     h1: ['سيستم ', 'خاص', ' بطريقة شغلك'],
@@ -37,7 +37,7 @@ export const arServices = [
       { q: 'هل تكمل مشروعًا بدأه مبرمج آخر؟', a: 'ممكن، بعد مراجعة الكود أولًا. بعد المراجعة أقول لك هل الأوفر أن نكمل عليه أم نعيد بناء جزء منه.' },
       { q: 'هل تعمل مع شركات في الخليج؟', a: 'نعم، عن بُعد من مصر. المتابعة بالمكالمات وواتساب، وترى التقدم في نسخ تفتحها بنفسك.' },
     ],
-    projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/ar/demos/erp-assistant/', label: 'جرّب مساعد الـ ERP بنفسك' }, related: ['custom-or-ready-made-erp', 'zatca-wave-25-erp', 'egypt-e-receipt-pos', 'ai-erp-data-permissions', 'stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
+    projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/ar/demos/erp-assistant/', label: 'جرّب مساعد الـ ERP بنفسك' }, related: ['custom-or-ready-made-erp', 'crm-instead-of-whatsapp', 'questions-before-hiring', 'rescue-unfinished-project', 'zatca-wave-25-erp', 'egypt-e-receipt-pos', 'ai-erp-data-permissions', 'stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
   },
   {
     slug: 'whatsapp-ai', updated: '2026-12-28', type: 'ai', name: 'شات بوت واتساب بالذكاء الاصطناعي',

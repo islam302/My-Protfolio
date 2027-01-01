@@ -8,6 +8,7 @@ test('an article links to its author, a real project, WhatsApp and the brief', a
   await page.goto(ARTICLE);
   await expect(page.locator('.art-byline a[rel="author"]')).toHaveAttribute('href', '/ar/about/');
   await expect(page.locator('.art-projects a')).toHaveAttribute('href', '/work/alreef/');
+  await expect(page.locator('.art-head .art-ask a')).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
   const wa = page.locator('.art-cta a[href^="https://wa.me/"]');
   // The prefilled message names the article, so a lead shows where it came from.
   expect(decodeURIComponent(/** @type {string} */ (await wa.getAttribute('href')))).toContain('من شيت إكسل إلى سيستم');

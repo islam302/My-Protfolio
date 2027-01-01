@@ -3,7 +3,7 @@
    Logical properties throughout, so the Arabic pages mirror by themselves.
    ===================================================================== */
 .art-eyebrow { margin-top: 28px; }
-.art-switch { margin-top: 20px; }
+.art-switch, .art-ask { margin-top: 20px; }
 
 /* ---------- header ---------- */
 .art-head { padding-block: clamp(20px, 3vw, 32px) clamp(40px, 6vw, 72px); }

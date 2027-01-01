@@ -113,6 +113,7 @@ function articlePage(a) {
     <h1 class="art-title">${a.title}</h1>
     <p class="art-summary">${a.summary}</p>
     <p class="art-byline">${t.by} <a href="${a.lang === 'ar' ? '/ar/about/' : '/about/'}" rel="author">${name}</a> · ${t.published} ${time(a.published, a.lang)}${a.updated !== a.published ? html` · ${t.updated} ${time(a.updated, a.lang)}` : ''} · ${t.minutes(a.minutes)}</p>
+    <p class="art-ask"><a class="link-arrow" href="${links.whatsapp(t.wa(a.title))}" target="_blank" rel="noopener">${t.ask}</a></p>
     ${other ? html`<p class="art-switch"><a class="link-arrow" href="${other.path}" lang="${other.lang}" hreflang="${other.lang}">${t.otherLang}</a></p>` : ''}
   </header>
   <div class="section--paper art-paper">

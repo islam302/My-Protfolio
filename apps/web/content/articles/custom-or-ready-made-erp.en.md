@@ -9,7 +9,7 @@ topic: Business software
 summary: Start with off-the-shelf software and run ten real cases from your own work through it. If most of them pass, buy it. If it fails on the cases that make you money, build only that part and keep the accounting in the product.
 service: web
 projects: alreef
-related: stock-reservations-expiry-dates, ai-erp-data-permissions
+related: uae-e-invoicing-2027, stock-reservations-expiry-dates, ai-erp-data-permissions
 seoTitle: Custom or Off-the-Shelf ERP? A Ten-Case Test
 ---
 
@@ -27,7 +27,7 @@ I build custom systems, so you might expect me to recommend one. For most small 
 | Tax and legal changes | The vendor updates them, if it supports your country | You pay for each update |
 | Leaving | You move your data | You need a developer who understands the code |
 
-The fourth row is reason enough to buy your invoicing. Saudi Arabia, Egypt and the UAE are all changing their e-invoicing rules in stages. A vendor spreads that work across all its customers. You would carry it alone.
+The fourth row is reason enough to buy your invoicing. Saudi Arabia, Egypt and [the UAE](/articles/uae-e-invoicing-2027/) are all changing their e-invoicing rules in stages. A vendor spreads that work across all its customers. You would carry it alone.
 
 ## The ten-case test
 

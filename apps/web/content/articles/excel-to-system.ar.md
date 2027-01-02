@@ -8,7 +8,7 @@ topic: أنظمة الشركات
 summary: انقل شغلك من الإكسل إلى سيستم عندما يعدّل أكثر من شخص نفس البيانات، أو عندما يكلّفك الخطأ فلوسًا أو عميلًا. ابدأ بعملية واحدة فقط، وليس بالشركة كلها.
 service: web
 projects: alreef
-related: crm-instead-of-whatsapp, questions-before-hiring, ai-employee-whatsapp
+related: customer-follow-up-sheet, crm-instead-of-whatsapp, questions-before-hiring, ai-employee-whatsapp
 seoTitle: تحويل ملف إكسل إلى برنامج لشركتك: متى وكيف؟
 ---
 

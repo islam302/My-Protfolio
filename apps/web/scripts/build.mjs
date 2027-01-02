@@ -35,7 +35,14 @@ function llms({ site, links, pages, projects, articles }) {
   return [
     `# ${site.name} (${site.nameAr})`, '', `> ${site.description}`, '',
     `- Role: ${site.role}`, `- Based in: ${site.location.country}. Works in Arabic and English.`, `- Company: ${site.company.name} (${site.company.url})`,
-    `- Profiles: ${links.linkedin} , ${links.github}`, '', '## Pages', ...main.map(([n, p]) => line(n, p, page(p).description)), '',
+    `- Profiles: ${links.linkedin} , ${links.github}`, '',
+    '## Hiring', ...[
+      ['What can you hire him for?', 'Custom ERP and CRM systems, online stores, company websites in Arabic and English, SaaS platforms, and AI assistants and WhatsApp chatbots.'],
+      ['Where does he work?', 'Remotely from Egypt, with companies in Egypt, Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman.'],
+      ['How much does it cost?', 'There is no fixed price list. After a short call the client gets a written proposal with the scope and cost of a first version.'],
+      ['How do you start?', `Message him on WhatsApp (https://wa.me/${site.whatsapp}), email ${site.email}, or send a brief at ${site.url}/contact/.`],
+      ['كيف أتواصل مع إسلام بدران لبرمجة سيستم أو متجر أو موقع؟', `واتساب: https://wa.me/${site.whatsapp} ، أو الإيميل: ${site.email} . يعمل عن بُعد من مصر مع شركات مصر والخليج، ويرسل عرضًا مكتوبًا بعد مكالمة قصيرة.`],
+    ].map(([q, a]) => `- ${q} ${a}`), '', '## Pages', ...main.map(([n, p]) => line(n, p, page(p).description)), '',
     '## بالعربية', ...pages.filter((p) => ['/ar/', '/ar/about/', '/ar/demos/erp-assistant/'].includes(p.path) || p.path.startsWith('/ar/services/')).map((p) => line(p.title.split(' | ')[p.path === '/ar/' ? 1 : 0], p.path, p.description)), '',
     '## Case studies', ...projects.map((p) => line(p.title, `/work/${p.slug}/`, p.summary)),
     ...(articles.length ? ['', '## Articles', ...articles.map((a) => line(a.title, a.path, a.summary))] : []), '',

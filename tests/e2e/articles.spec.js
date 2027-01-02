@@ -59,13 +59,15 @@ test('feeds and llms.txt are served', async ({ request, page }) => {
   expect(await llms.text()).toContain('Islam Badran');
 });
 
-test('the customer follow-up sheet downloads as an Excel file', async ({ page, request }) => {
-  await page.goto('/ar/articles/customer-follow-up-sheet/');
-  const href = await page.locator('.art-body a[href$=".xlsx"]').first().getAttribute('href');
-  const res = await request.get(href);
-  expect(res.status()).toBe(200);
-  expect((await res.body()).subarray(0, 2).toString()).toBe('PK');
-});
+for (const slug of ['customer-follow-up-sheet', 'stock-sheet']) {
+  test(`${slug} downloads as an Excel file`, async ({ page, request }) => {
+    await page.goto(`/ar/articles/${slug}/`);
+    const href = await page.locator('.art-body a[href$=".xlsx"]').first().getAttribute('href');
+    const res = await request.get(href);
+    expect(res.status()).toBe(200);
+    expect((await res.body()).subarray(0, 2).toString()).toBe('PK');
+  });
+}
 
 for (const slug of ['online-store', 'company-website']) {
   test(`/ar/services/${slug}/ leads to WhatsApp and the brief`, async ({ page }) => {

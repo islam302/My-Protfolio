@@ -5,7 +5,7 @@ import { servicePage } from '../templates/service-page.js';
 
 export const arServices = [
   {
-    slug: 'custom-software', updated: '2027-01-01', type: 'web', name: 'برمجة سيستم ERP أو CRM خاص',
+    slug: 'custom-software', updated: '2027-01-02', type: 'web', name: 'برمجة سيستم ERP أو CRM خاص',
     title: 'مطوّر أنظمة ERP وCRM خاصة للشركات | إسلام بدران',
     description: 'برمجة سيستم ERP أو CRM خاص لشركتك في مصر والخليج: مخازن وطلبات وعملاء وتقارير، ومعها الذكاء الاصطناعي. ومتى يكفيك برنامج جاهز.',
     h1: ['سيستم ', 'خاص', ' بطريقة شغلك'],
@@ -37,7 +37,7 @@ export const arServices = [
       { q: 'هل تكمل مشروعًا بدأه مبرمج آخر؟', a: 'ممكن، بعد مراجعة الكود أولًا. بعد المراجعة أقول لك هل الأوفر أن نكمل عليه أم نعيد بناء جزء منه.' },
       { q: 'هل تعمل مع شركات في الخليج؟', a: 'نعم، عن بُعد من مصر. المتابعة بالمكالمات وواتساب، وترى التقدم في نسخ تفتحها بنفسك.' },
     ],
-    projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/ar/demos/erp-assistant/', label: 'جرّب مساعد الـ ERP بنفسك' }, related: ['custom-or-ready-made-erp', 'crm-price-egypt', 'crm-instead-of-whatsapp', 'customer-follow-up-sheet', 'questions-before-hiring', 'rescue-unfinished-project', 'zatca-wave-25-erp', 'egypt-e-receipt-pos', 'ai-erp-data-permissions', 'stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
+    projects: ['alreef', 'etqan-tutor', 'etqan'], demo: { path: '/ar/demos/erp-assistant/', label: 'جرّب مساعد الـ ERP بنفسك' }, related: ['custom-or-ready-made-erp', 'erp-price-egypt', 'stock-sheet', 'crm-price-egypt', 'crm-instead-of-whatsapp', 'customer-follow-up-sheet', 'questions-before-hiring', 'rescue-unfinished-project', 'zatca-wave-25-erp', 'egypt-e-receipt-pos', 'ai-erp-data-permissions', 'stock-sold-twice', 'excel-to-system', 'uae-e-invoicing-2027'],
   },
   {
     slug: 'whatsapp-ai', updated: '2026-12-28', type: 'ai', name: 'شات بوت واتساب بالذكاء الاصطناعي',
@@ -72,7 +72,7 @@ export const arServices = [
     projects: ['agentopia', 'etqan'], related: ['ai-employee-whatsapp', 'ai-api-keys-promptlayer-breach'],
   },
   {
-    slug: 'online-store', updated: '2027-01-01', type: 'ecommerce', name: 'تصميم متجر إلكتروني',
+    slug: 'online-store', updated: '2027-01-02', type: 'ecommerce', name: 'تصميم متجر إلكتروني',
     title: 'تصميم متجر إلكتروني خاص في مصر والخليج | إسلام بدران',
     description: 'تصميم وبرمجة متجر إلكتروني بالعربي مع لوحة للطلبات والمخزون والعروض. ومتى تكفيك منصة جاهزة مثل سلة أو Shopify، ومتى تحتاج متجرًا خاصًا.',
     h1: ['تصميم متجر إلكتروني ', 'يبيع', ' بالعربي'],
@@ -102,7 +102,7 @@ export const arServices = [
       { q: 'عندي متجر قديم. هل تنقله؟', a: 'ممكن، لو تقدر تصدّر المنتجات والعملاء من المنصة الحالية. ونحوّل الروابط القديمة إلى الجديدة حتى لا تخسر ترتيبك في جوجل.' },
       { q: 'ماذا أجهّز قبل أن نبدأ؟', a: 'صور المنتجات، وقائمة بالأسعار والأحجام، وسياسة التوصيل والاسترجاع، واسم من سيرد على الطلبات كل يوم. الأخير أهم مما تتخيل.' },
     ],
-    projects: ['alreef', 'original-software'], related: ['stock-sold-twice', 'questions-before-hiring', 'customer-follow-up-sheet', 'rescue-unfinished-project'],
+    projects: ['alreef', 'original-software'], related: ['stock-sold-twice', 'stock-sheet', 'questions-before-hiring', 'customer-follow-up-sheet', 'rescue-unfinished-project'],
   },
   {
     slug: 'company-website', updated: '2027-01-01', type: 'arabic', name: 'تصميم موقع إلكتروني لشركة',
